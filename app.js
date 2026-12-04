@@ -3,29 +3,30 @@
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const usd = n => '$' + Math.round(n).toLocaleString('en-US');
   const CATS = [['all', 'All'], ['gateway', 'Gateways'], ['switch', 'Switches'], ['storage', 'Storage & NVR'], ['power', 'Power'], ['internet', 'Internet'], ['compute', 'Compute'], ['wifi', 'WiFi'], ['camera', 'Cameras & Protect'], ['alarm', 'Alarm & sensors'], ['access', 'Door access'], ['talkav', 'Talk & AV'], ['rackacc', 'Rack panels']];
-  let cat, sc, counts = {}, rackChoice = "auto", filter = "all", undoStack = [], lastPlan = null;
+  let cat, sc, counts = {}, rackChoice = "auto", cables = "premium", filter = "all", undoStack = [], lastPlan = null;
 
-  const save = () => { try { localStorage.setItem('rackwright', JSON.stringify({ counts, rackChoice })); } catch (e) { } };
-  const encode = () => 'b-' + Object.entries(counts).filter(([, n]) => n > 0).map(([id, n]) => id + '-' + n).join('-') + (rackChoice !== 'auto' ? '-rack-' + rackChoice : '');
+  const save = () => { try { localStorage.setItem('rackwright', JSON.stringify({ counts, rackChoice, cables })); } catch (e) { } };
+  const encode = () => 'b-' + Object.entries(counts).filter(([, n]) => n > 0).map(([id, n]) => id + '-' + n).join('-') + (rackChoice !== 'auto' ? '-rack-' + rackChoice : '') + (cables !== 'premium' ? '-cab-' + cables : '');
   function decode(h) {
     if (!h.startsWith('b-')) return null;
-    const parts = h.slice(2).split('-'), c = {}; let r = 'auto';
+    const parts = h.slice(2).split('-'), c = {}; let r = 'auto', cb = 'premium';
     for (let i = 0; i + 1 < parts.length; i += 2) {
       if (parts[i] === 'rack') r = parts[i + 1];
+      else if (parts[i] === 'cab') cb = parts[i + 1];
       else if (cat.items.some(it => it.id === parts[i])) c[parts[i]] = Math.min(99, Math.max(0, parseInt(parts[i + 1], 10) || 0));
     }
-    return { counts: c, rackChoice: r };
+    return { counts: c, rackChoice: r, cables: cb };
   }
 
   function change(fn) {
-    undoStack.push(JSON.stringify({ counts, rackChoice }));
+    undoStack.push(JSON.stringify({ counts, rackChoice, cables }));
     if (undoStack.length > 60) undoStack.shift();
     fn(); update();
   }
   function setCount(id, n) { change(() => { if (n > 0) counts[id] = n; else delete counts[id]; }); }
 
   function update() {
-    lastPlan = RW.plan(cat, counts, rackChoice);
+    lastPlan = RW.plan(cat, counts, rackChoice, { cables });
     sc && sc.render(lastPlan);
     drawList(); drawSheet(lastPlan);
     $("#undo").disabled = !undoStack.length;
@@ -68,7 +69,7 @@
       [String(k.fans), k.fans ? 'Devices with fans' : 'Silent: no fans', '']
     ].map(([b, s, m]) => `<div class="kpi"><b class="num">${esc(b)}</b><span>${esc(s)}</span>${m}</div>`).join('');
     $('#checks').innerHTML = p.checks.map(c => `<li class="${c.lvl}">${esc(c.t)}</li>`).join('');
-    $('#bom').innerHTML = p.bom.map(b => `<tr><td>${esc(b.name)}${b.auto ? '<span class="auto">Added for this layout</span>' : ''}${b.third ? '<span class="auto">Sold by Apple or NVIDIA, not Ubiquiti</span>' : ''}</td><td class="r num">${b.q}</td><td class="r num">${usd(b.q * b.price)}</td></tr>`).join('');
+    $('#bom').innerHTML = p.bom.map(b => `<tr><td>${esc(b.name)}${b.auto ? '<span class="auto">Added for this layout</span>' : ''}${b.third ? '<span class="auto">Sold by Apple or NVIDIA, not Ubiquiti</span>' : ''}${b.est ? '<span class="auto">Price estimated</span>' : ''}</td><td class="r num">${b.q}</td><td class="r num">${usd(b.q * b.price)}</td></tr>`).join('');
     $('#total').textContent = usd(p.total);
   }
 
@@ -80,7 +81,7 @@
   });
   $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; filter = b.dataset.c; drawChips(); drawList(); });
   $('#q').addEventListener('input', drawList);
-  $('#undo').addEventListener('click', () => { const s = undoStack.pop(); if (!s) return; ({ counts, rackChoice } = JSON.parse(s)); $('#rackSel').value = rackChoice; update(); });
+  $('#undo').addEventListener('click', () => { const s = undoStack.pop(); if (!s) return; ({ counts, rackChoice, cables = 'premium' } = JSON.parse(s)); $('#rackSel').value = rackChoice; $('#cabSel').value = cables; update(); });
   $('#clear').addEventListener('click', () => change(() => { counts = {}; rackChoice = 'auto'; $('#rackSel').value = 'auto'; }));
   $('#preset').addEventListener('change', e => {
     const p = cat.presets.find(x => x.id === e.target.value); if (!p) return;
@@ -88,6 +89,7 @@
     $('#foot').textContent = p.blurb + ' ' + footText();
     e.target.value = '';
   });
+  $('#cabSel').addEventListener('change', e => change(() => { cables = e.target.value; }));
   $('#rackSel').addEventListener('change', e => change(() => { rackChoice = e.target.value; }));
   $('#share').addEventListener('click', async () => {
     const url = location.href.split('#')[0] + (Object.keys(counts).length ? '#' + encode() : '');
@@ -98,7 +100,7 @@
   });
   document.querySelectorAll('.views [data-v]').forEach(b => b.addEventListener('click', () => sc && sc.setView(b.dataset.v)));
   $('#explode').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); sc && sc.setExplode(on); });
-  addEventListener('hashchange', () => { const s = decode(location.hash.slice(1)); if (s && encode() !== location.hash.slice(1)) { counts = s.counts; rackChoice = s.rackChoice; $('#rackSel').value = rackChoice; update(); } });
+  addEventListener('hashchange', () => { const s = decode(location.hash.slice(1)); if (s && encode() !== location.hash.slice(1)) { counts = s.counts; rackChoice = s.rackChoice; cables = s.cables || 'premium'; $('#cabSel').value = cables; $('#rackSel').value = rackChoice; update(); } });
 
   const footText = () => `Prices are US list prices checked ${cat.pricesChecked}. Specs marked as estimates are being verified. Not affiliated with Ubiquiti, Apple or NVIDIA.`;
 
@@ -128,9 +130,10 @@
     drawChips();
     let s = decode(location.hash.slice(1));
     if (!s) { try { s = JSON.parse(localStorage.getItem('rackwright')); } catch (e) { } }
-    if (s && s.counts && Object.keys(s.counts).length) { counts = s.counts; rackChoice = s.rackChoice || 'auto'; }
+    if (s && s.counts && Object.keys(s.counts).length) { counts = s.counts; rackChoice = s.rackChoice || 'auto'; cables = s.cables || 'premium'; }
     else counts = { ...cat.presets[0].items };
-    $('#rackSel').value = rackChoice;
+    $('#cabSel').insertAdjacentHTML('beforeend', Object.entries(cat.cables).filter(([k]) => k !== 'dac').map(([k, v]) => `<option value="${esc(k)}">Cables: ${esc(v.label)}</option>`).join('') + '<option value="none">Cables: none</option>');
+    $('#rackSel').value = rackChoice; $('#cabSel').value = cables;
     try {
       if (!window.THREE || !THREE.OrbitControls) throw new Error('three.js did not load');
       sc = RWScene.init($('#gl'), { onHover, onPick });

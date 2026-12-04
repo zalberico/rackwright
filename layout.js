@@ -104,7 +104,7 @@
     return top >= bot;
   }
 
-  function plan(cat, counts, rackChoice) {
+  function plan(cat, counts, rackChoice, opts = {}) {
     const all = expand(cat, counts);
     const rackDevs = all.filter(d => d.it.mount === 'rack');
     const desk = all.filter(d => d.it.mount === 'desk');
@@ -222,6 +222,38 @@
       bom.push({ name: it.name, id, q: n, price: it.price, third: it.third });
       const kit = it.kit && cat.accessories.kits[id];
       if (kit) bom.push({ name: kit[0], q: n, price: kit[1], auto: true });
+    }
+    // ---- cables: one per connection, sized by distance ----
+    const cab = cat.cables && cat.cables[opts.cables || 'premium'];
+    const cables = {};
+    let dacs = 0, runs = 0;
+    if (cab) {
+      const where = {};
+      for (const s of slots) for (const d of s.items) where[d.key] = { u: s.top - s.u / 2, x: d.x || 0 };
+      for (const d of floor) where[d.key] = { u: 0, x: -400, out: true };
+      const pick = mm => { const m = mm / 1000; const L = cab.lengths.find(l => l[0] >= m) || cab.lengths[cab.lengths.length - 1]; return L; };
+      const addCable = mm => { const L = pick(mm); const k = L[0]; cables[k] = cables[k] || { len: L[0], price: L[1], q: 0, real: !!L[2] }; cables[k].q++; };
+      for (const l of links) {
+        if (l.uplink) {
+          if (l.a.media === 'sfp' && l.b.media === 'sfp') { dacs++; continue; }
+          const a = where[l.a.dev], b = where[l.b.dev];
+          addCable(a && b ? Math.abs(a.u - b.u) * U + 250 : 500); continue;
+        }
+        const tgt = all.find(d => d.key === l.key);
+        if (!tgt) continue;
+        if (tgt.it.mount === 'end') { runs++; if (counts.patch24) addCable(150); continue; }
+        const a = where[l.a.dev], b = where[l.key];
+        addCable(b && b.out ? 1500 : a && b ? Math.abs(a.u - b.u) * U + Math.abs(a.x - b.x) + 250 : 500);
+      }
+      if (all.some(d => d.it.cat === 'internet' && d.it.mount !== 'end') && gws.length) {
+        const m = all.find(d => d.it.cat === 'internet' && d.it.mount !== 'end');
+        const a = where[gws[0].key], b = where[m.key];
+        addCable(a && b ? Math.abs(a.u - b.u) * U + 250 : 500);
+      }
+      for (const c of Object.values(cables).sort((a, b) => a.len - b.len))
+        bom.push({ name: `${cab.name}, ${c.len} m`, q: c.q, price: c.price, auto: true, cable: true, est: !c.real });
+      if (dacs) bom.push({ name: cat.cables.dac.name, q: dacs, price: cat.cables.dac.price, auto: true, cable: true, est: true });
+      if (runs) checks.push({ lvl: 'ok', t: `${runs} endpoint${runs > 1 ? 's need' : ' needs'} a cable run through the walls, which isn't priced here.${counts.patch24 ? ' Each gets a short patch cable from the patch panel to the switch.' : ' A keystone patch panel keeps those runs tidy.'}` });
     }
     const total = bom.reduce((s, b) => s + b.q * b.price, 0);
 

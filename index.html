@@ -130,7 +130,7 @@ tfoot td{font-weight:700;font-size:15px;border-bottom:0}
 .foot a{color:inherit}
 </style>
 <section class="col sheet" aria-label="Your build">
-  <h2>Your build</h2>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Your build</h2><select id="cabSel" class="btn" aria-label="Cable type"></select></div>
   <div class="kpis" id="kpis"></div>
   <ul class="checks" id="checks"></ul>
   <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th></tr></thead><tbody id="bom"></tbody><tfoot><tr><td>Total</td><td></td><td class="r num" id="total"></td></tr></tfoot></table>

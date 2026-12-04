@@ -7,6 +7,7 @@ Plan a UniFi rack in your browser: pick gear from the current catalog, and Rackw
 - **Arranges for you.** Gateway and switches at the top, compute on shelves, PDU and UPS at the bottom. Non-rack gear gets toolless shelves automatically.
 - **Grows the rack.** 6U Toolless Mini Rack → two stacked (12U, no device straddles the seam) → 42U floor rack.
 - **Checks the build.** Free ports and their speeds, PoE budget, UPS battery outlets and runtime, rack depth, DGX Spark and Mac Studio clustering notes.
+- **Cables counted for you.** Every connection gets a cable sized by distance: Premium braided, Etherlighting or standard UniFi patch cables, plus DACs for SFP+ uplinks.
 - **Endpoints count too.** APs, cameras, doorbells and door access sit beside the rack and are cabled to real switch ports.
 - **Shareable.** The whole build is in the URL.
 
