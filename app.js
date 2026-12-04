@@ -3,7 +3,7 @@
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const usd = n => '$' + Math.round(n).toLocaleString('en-US');
   const CATS = [['all', 'All'], ['gateway', 'Gateways'], ['switch', 'Switches'], ['storage', 'Storage & NVR'], ['power', 'Power'], ['internet', 'Internet'], ['compute', 'Compute'], ['wifi', 'WiFi'], ['camera', 'Cameras & Protect'], ['alarm', 'Alarm & sensors'], ['access', 'Door access'], ['talkav', 'Talk & AV'], ['rackacc', 'Rack panels']];
-  let cat, sc, counts = {}, rackChoice = "auto", cables = "premium", filter = "all", undoStack = [], lastPlan = null;
+  let cat, sc, blurb = null, counts = {}, rackChoice = "auto", cables = "premium", filter = "all", undoStack = [], lastPlan = null;
 
   const save = () => { try { localStorage.setItem('rackwright', JSON.stringify({ counts, rackChoice, cables })); } catch (e) { } };
   const encode = () => 'b-' + Object.entries(counts).filter(([, n]) => n > 0).map(([id, n]) => id + '-' + n).join('-') + (rackChoice !== 'auto' ? '-rack-' + rackChoice : '') + (cables !== 'premium' ? '-cab-' + cables : '');
@@ -18,7 +18,9 @@
     return { counts: c, rackChoice: r, cables: cb };
   }
 
+  function showBlurb() { const b = $('#blurb'); b.hidden = !blurb; if (blurb) b.innerHTML = `<b>${esc(blurb.name)}</b> ${esc(blurb.blurb)}`; }
   function change(fn) {
+    blurb = null; showBlurb();
     undoStack.push(JSON.stringify({ counts, rackChoice, cables }));
     if (undoStack.length > 60) undoStack.shift();
     fn(); update();
@@ -44,7 +46,7 @@
   function drawList() {
     const q = $('#q').value.trim().toLowerCase();
     const items = cat.items.filter(it => (filter === 'all' || it.cat === filter) && (!q || (it.name + ' ' + it.sku + ' ' + it.spec).toLowerCase().includes(q)));
-    const groups = CATS.slice(1).map(([k, n]) => [n, items.filter(i => i.cat === k)]).filter(g => g[1].length);
+    const groups = CATS.slice(1).map(([k, n]) => [n, items.filter(i => i.cat === k).sort((a, b) => a.price - b.price || a.name.localeCompare(b.name))]).filter(g => g[1].length);
     $('#list').innerHTML = groups.map(([n, list]) => `<div class="grp">${esc(n)}</div>` + list.map(it => {
       const c = counts[it.id] || 0;
       return `<div class="it${c ? ' on' : ''}" id="it-${it.id}"><h3>${esc(it.name)}${it.third ? '<span class="tag">non-UniFi</span>' : ''}${it.status === 'soldout' ? '<span class="tag">Sold out</span>' : it.status === 'soon' ? '<span class="tag">Coming soon</span>' : ''}</h3>
@@ -86,6 +88,7 @@
   $('#preset').addEventListener('change', e => {
     const p = cat.presets.find(x => x.id === e.target.value); if (!p) return;
     change(() => { counts = { ...p.items }; rackChoice = 'auto'; $('#rackSel').value = 'auto'; });
+    blurb = p; showBlurb();
     $('#foot').textContent = p.blurb + ' ' + footText();
     e.target.value = '';
   });
@@ -123,7 +126,7 @@
   // ---- start ----
   fetch('catalog.json').then(r => r.json()).then(c => {
     cat = c;
-    $('#preset').insertAdjacentHTML('beforeend', cat.presets.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''));
+    $('#preset').insertAdjacentHTML('beforeend', cat.presets.map(p => `<option value="${esc(p.id)}">${esc(p.name)} · ${usd(RW.plan(cat, p.items, 'auto').total)}</option>`).join(''));
     $('#rackSel').insertAdjacentHTML('beforeend', cat.racks.map(r => `<option value="${esc(r.id)}">${esc(r.name)}${r.status === 'soldout' ? ' (sold out)' : ''}</option>`).join(''));
     $('#catNote').textContent = `${cat.items.length} products. ` + footText();
     $('#foot').textContent = footText();
@@ -131,7 +134,7 @@
     let s = decode(location.hash.slice(1));
     if (!s) { try { s = JSON.parse(localStorage.getItem('rackwright')); } catch (e) { } }
     if (s && s.counts && Object.keys(s.counts).length) { counts = s.counts; rackChoice = s.rackChoice || 'auto'; cables = s.cables || 'premium'; }
-    else counts = { ...cat.presets[0].items };
+    else counts = { ...(cat.presets.find(p => p.id === 'quiet') || cat.presets[0]).items };
     $('#cabSel').insertAdjacentHTML('beforeend', Object.entries(cat.cables).filter(([k]) => k !== 'dac').map(([k, v]) => `<option value="${esc(k)}">Cables: ${esc(v.label)}</option>`).join('') + '<option value="none">Cables: none</option>');
     $('#rackSel').value = rackChoice; $('#cabSel').value = cables;
     try {

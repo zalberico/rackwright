@@ -192,14 +192,16 @@
     if (sold.length) checks.push({ lvl: 'warn', t: `Sold out right now: ${sold.join(', ')}.` });
     if (rack.status === 'soldout') checks.push({ lvl: 'warn', t: `The ${rack.name} is sold out right now.` });
     const fans = all.filter(d => d.it.fan && d.it.mount !== 'end').length;
-    const uplinkSlow = links.filter(l => l.uplink && l.speed < 10);
-    if (uplinkSlow.length) checks.push({ lvl: 'warn', t: 'A switch uplink runs below 10G; it will be the bottleneck.' });
+    const uplinkSlow = links.filter(l => l.uplink && links.some(m => !m.uplink && m.a.dev === l.b.dev && m.speed > l.speed));
+    if (uplinkSlow.length) checks.push({ lvl: 'warn', t: `A switch uplink is slower than the devices behind it (${uplinkSlow[0].speed}G), so it will be the bottleneck.` });
 
     // power and UPS
     const poeUsed = Object.values(budget).reduce((s, b) => s + (b.total - b.left), 0);
     const draw = all.reduce((s, d) => s + (d.it.mount === 'end' ? 0 : (d.it.power || 0)), 0) + poeUsed;
     const onBattery = all.filter(d => ['gateway', 'switch', 'internet'].includes(d.it.cat) && d.it.mount !== 'end' || ['unvr', 'unvrpro'].includes(d.it.id));
     const batLoad = onBattery.reduce((s, d) => s + (d.it.power || 0), 0) + poeUsed;
+    const circuits = Math.ceil(draw / 1440);
+    if (circuits > 1) checks.push({ lvl: 'warn', t: `Peak draw is about ${Math.round(draw / 100) / 10} kW. A US 15 A circuit carries 1,440 W continuously, so plan for ${circuits} separate circuits.` });
     let runtime = null;
     const ups = all.find(d => d.it.wh);
     if (ups) {

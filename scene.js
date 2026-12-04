@@ -311,7 +311,7 @@
     function setView(v, instant) {
       view = v;
       const H = Math.max(frame.h, .3), W = Math.max(frame.w, .5), cx = frame.cx || 0;
-      const fit = Math.max(H / (2 * Math.tan(camera.fov * Math.PI / 360)), W / (2 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect)) * 1.02;
+      const fit = Math.max(H / (2 * Math.tan(camera.fov * Math.PI / 360)), W / (2 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect)) * (H > W ? 1.32 : 1.05);
       const tgt = new T.Vector3(cx, H * .42, 0);
       const pos = v === 'front' ? new T.Vector3(cx, H * .5, fit + frame.d / 2)
         : v === 'top' ? new T.Vector3(cx, H + fit * .9, frame.d * .9)

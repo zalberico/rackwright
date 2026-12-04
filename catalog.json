@@ -4103,9 +4103,75 @@
  ],
  "presets": [
   {
+   "id": "starter",
+   "name": "Starter home",
+   "blurb": "An apartment or small house: a 2.5G gateway, a small PoE switch and one WiFi 7 AP, all on one shelf.",
+   "items": {
+    "ucgmax": 1,
+    "flex25poe": 1,
+    "u7pro": 1
+   }
+  },
+  {
+   "id": "family",
+   "name": "Family home",
+   "blurb": "A house with three APs, a couple of cameras and a doorbell, on a 2.5G PoE switch with battery backup.",
+   "items": {
+    "ucgmax": 1,
+    "promax16poe": 1,
+    "ups2u": 1,
+    "u7pro": 2,
+    "u7prowall": 1,
+    "g6turret": 2,
+    "doorbelllite": 1,
+    "chime": 1
+   }
+  },
+  {
+   "id": "home",
+   "name": "Whole-home pro",
+   "blurb": "Wired APs on every floor, cameras around the house, a door reader and an NVR.",
+   "items": {
+    "udmpm": 1,
+    "prohd24poe": 1,
+    "unvr": 1,
+    "ups2u": 1,
+    "u7pro": 3,
+    "u7prowall": 2,
+    "g6bullet": 4,
+    "g6turret": 2,
+    "g6ptz": 1,
+    "g6entry": 1,
+    "hubdoor": 1,
+    "g3reader": 1
+   }
+  },
+  {
+   "id": "protect",
+   "name": "Cameras and doorbell",
+   "blurb": "Security first: a dedicated NVR, eight cameras around the house, the G6 Pro Entry at the front door, a doorbell at the side, a siren and a Viewport for the TV.",
+   "items": {
+    "udmpm": 1,
+    "promax24poe": 1,
+    "unvr": 1,
+    "ups2u": 1,
+    "g6bullet": 3,
+    "g6turret": 2,
+    "g6ptz": 1,
+    "g6pro360": 1,
+    "g6dome": 1,
+    "g6proentry": 1,
+    "doorbelllite": 1,
+    "chime": 1,
+    "poesiren": 1,
+    "viewport": 1,
+    "u7pro": 2
+   }
+  },
+  {
    "id": "quiet",
    "name": "Quiet desk build",
-   "blurb": "A real 6U build: fanless gateway, 10G PoE switch, cable modem, a DGX Spark and battery backup.",
+   "blurb": "A real 6U build next to a desk: fanless 10G gateway, 10G PoE switch, cable modem, a DGX Spark and battery backup.",
    "items": {
     "uci": 1,
     "ucgf": 1,
@@ -4118,9 +4184,28 @@
    }
   },
   {
+   "id": "office",
+   "name": "Small office",
+   "blurb": "Forty people: Pro Max gateway, a 48-port PoE switch, NAS, cameras and door access.",
+   "items": {
+    "udmpm": 1,
+    "promax48poe": 1,
+    "unaspro": 1,
+    "unvrpro": 1,
+    "pdupro": 1,
+    "ups2u": 1,
+    "u7promax": 6,
+    "g6dome": 6,
+    "g6bullet": 4,
+    "hubdoor": 2,
+    "g3reader": 2,
+    "viewport": 1
+   }
+  },
+  {
    "id": "sparks",
    "name": "DGX Spark cluster",
-   "blurb": "Four Sparks on 10G with a Pro Max gateway, NAS for datasets and room to grow.",
+   "blurb": "Four Sparks on 10G with a Pro Max gateway, a NAS for datasets and room to grow.",
    "items": {
     "udmpm": 1,
     "proxg8": 1,
@@ -4146,41 +4231,18 @@
    }
   },
   {
-   "id": "home",
-   "name": "Whole-home pro",
-   "blurb": "Wired APs on every floor, cameras around the house, a door reader and an NVR.",
+   "id": "frontier",
+   "name": "Frontier lab at home",
+   "blurb": "Four 512 GB Mac Studios (2 TB of unified memory) and six DGX Sparks on a 16-port 10G PoE switch, with a NAS for the model archive and two PDUs. Plan the power before the hardware.",
    "items": {
     "udmpm": 1,
-    "prohd24poe": 1,
-    "unvr": 1,
+    "proxg24poe": 1,
+    "studio512": 4,
+    "spark": 6,
+    "unaspro8": 1,
+    "pdupro": 2,
     "ups2u": 1,
-    "u7pro": 3,
-    "u7prowall": 2,
-    "g6bullet": 4,
-    "g6turret": 2,
-    "g6ptz": 1,
-    "g6entry": 1,
-    "hubdoor": 1,
-    "g3reader": 1
-   }
-  },
-  {
-   "id": "office",
-   "name": "Small office",
-   "blurb": "Forty people: Pro Max gateway, a 48-port PoE switch, NAS, cameras and door access.",
-   "items": {
-    "udmpm": 1,
-    "promax48poe": 1,
-    "unaspro": 1,
-    "unvrpro": 1,
-    "pdupro": 1,
-    "ups2u": 1,
-    "u7promax": 6,
-    "g6dome": 6,
-    "g6bullet": 4,
-    "hubdoor": 2,
-    "g3reader": 2,
-    "viewport": 1
+    "u7proxgs": 1
    }
   }
  ],

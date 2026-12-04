@@ -106,6 +106,7 @@ select.btn{padding-right:28px}
 .views button{min-height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,transparent);font-size:13px}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;transform:translate(-50%,calc(-100% - 12px));white-space:nowrap;display:none}
 .tip small{display:block;opacity:.75}
+.blurb{position:absolute;left:14px;right:14px;bottom:14px;margin:0;max-width:560px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45;pointer-events:none}.blurb b{display:block;font-size:15px}
 .empty{position:absolute;inset:auto 0 18px 0;text-align:center;color:var(--mute);font-size:14px;pointer-events:none}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
 </style>
@@ -115,6 +116,7 @@ select.btn{padding-right:28px}
   <div class="hud"><div class="rk" id="rkName"></div>
     <div class="views"><button data-v="iso">3/4</button><button data-v="front">Front</button><button data-v="top">Top</button><button id="explode" aria-pressed="false">Explode</button></div></div>
   <div class="tip" id="tip"></div>
+  <p class="blurb" id="blurb" hidden></p>
   <p class="empty" id="empty">Add gear from the catalog, or pick an example build.</p>
 </section>
 
