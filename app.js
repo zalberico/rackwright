@@ -3,7 +3,7 @@
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const usd = n => '$' + Math.round(n).toLocaleString('en-US');
   const CATS = [['all', 'All'], ['gateway', 'Gateways'], ['switch', 'Switches'], ['storage', 'Storage & NVR'], ['power', 'Power'], ['internet', 'Internet'], ['compute', 'Compute'], ['wifi', 'WiFi'], ['camera', 'Cameras & Protect'], ['alarm', 'Alarm & sensors'], ['access', 'Door access'], ['talkav', 'Talk & AV'], ['rackacc', 'Rack panels']];
-  let cat, sc, blurb = null, counts = {}, rackChoice = "auto", cables = "premium", filter = "all", undoStack = [], lastPlan = null;
+  let cat, sc, exploded = false, blurb = null, counts = {}, rackChoice = "auto", cables = "premium", filter = "all", undoStack = [], lastPlan = null;
 
   const save = () => { try { localStorage.setItem('rackwright', JSON.stringify({ counts, rackChoice, cables })); } catch (e) { } };
   const encode = () => 'b-' + Object.entries(counts).filter(([, n]) => n > 0).map(([id, n]) => id + '-' + n).join('-') + (rackChoice !== 'auto' ? '-rack-' + rackChoice : '') + (cables !== 'premium' ? '-cab-' + cables : '');
@@ -34,7 +34,8 @@
     $("#undo").disabled = !undoStack.length;
     $('#empty').hidden = !lastPlan.empty;
     const r = lastPlan.rack;
-    $('#rkName').innerHTML = lastPlan.empty ? '' : `${esc(r.name)}<span>${lastPlan.needU} of ${r.u}U used${lastPlan.auto ? ', sized automatically' : ''}</span>`;
+    const nProd = Object.values(counts).filter(n => n > 0).length, nUnits = Object.values(counts).reduce((a, b) => a + b, 0);
+    $('#rkName').innerHTML = lastPlan.empty ? '' : exploded ? `Every part, out of the rack<span>${nProd} products, ${nUnits} units</span>` : `${esc(r.name)}<span>${lastPlan.needU} of ${r.u}U used${lastPlan.auto ? ', sized automatically' : ''}</span>`;
     const h = Object.keys(counts).length ? encode() : '';
     try { window.history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) { }
     save();
@@ -102,7 +103,7 @@
     setTimeout(() => b.textContent = 'Copy link', 1800);
   });
   document.querySelectorAll('.views [data-v]').forEach(b => b.addEventListener('click', () => sc && sc.setView(b.dataset.v)));
-  $('#explode').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); sc && sc.setExplode(on); });
+  $('#explode').addEventListener('click', e => { exploded = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', exploded); e.currentTarget.textContent = exploded ? 'Rack' : 'Explode'; sc && sc.setExplode(exploded); update(); });
   addEventListener('hashchange', () => { const s = decode(location.hash.slice(1)); if (s && encode() !== location.hash.slice(1)) { counts = s.counts; rackChoice = s.rackChoice; cables = s.cables || 'premium'; $('#cabSel').value = cables; $('#rackSel').value = rackChoice; update(); } });
 
   const footText = () => `Prices are US list prices checked ${cat.pricesChecked}. Specs marked as estimates are being verified. Not affiliated with Ubiquiti, Apple or NVIDIA.`;

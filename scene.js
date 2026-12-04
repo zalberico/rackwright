@@ -228,11 +228,12 @@
       world = new T.Group(); scene.add(world);
       pickables = []; devByKey = {};
       if (plan.empty) { frame = { h: .35, w: .6, d: .5 }; setView(view, true); return; }
+      if (explode) { renderParts(plan); return; }
       const R = rackMesh(plan.rack); world.add(R.g);
       let extra = 0;
       const n = plan.slots.length;
       plan.slots.forEach((s, i) => {
-        const yTop = R.base + s.top * U, pull = explode ? .16 + (i % 2) * .08 : 0;
+        const yTop = R.base + s.top * U, pull = 0;
         const yBot = yTop - s.u * U;
         if (s.kind === 'shelf') {
           const sh = box(.44, .004, Math.min(R.D - .08, .4), M.silver); sh.position.set(0, yBot + .002, R.frontZ - .2 + pull); world.add(sh);
@@ -306,6 +307,55 @@
       applySel();
     }
 
+    // ---------- exploded: every product on its own, labelled, no rack ----------
+    const ORDER = ['internet', 'gateway', 'switch', 'rackacc', 'storage', 'power', 'compute', 'wifi', 'camera', 'alarm', 'access', 'talkav'];
+    function label(text) {
+      const c = document.createElement('canvas'), g = c.getContext('2d');
+      c.width = 640; c.height = 112;
+      g.font = '600 44px Geist, Inter, system-ui, sans-serif';
+      const w = Math.min(620, g.measureText(text).width + 40);
+      g.fillStyle = 'rgba(255,255,255,.92)'; g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 2;
+      const x0 = (640 - w) / 2; g.beginPath(); g.roundRect ? g.roundRect(x0, 18, w, 76, 18) : g.rect(x0, 18, w, 76); g.fill(); g.stroke();
+      g.fillStyle = '#111214'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 320, 57, 600);
+      const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8;
+      const sp = new T.Sprite(new T.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
+      sp.scale.set(.46, .08, 1); sp.renderOrder = 10; return sp;
+    }
+    function renderParts(plan) {
+      const seen = new Map();
+      const all = [...plan.slots.flatMap(s => s.items), ...plan.floor, ...plan.ends];
+      for (const d of all) { const k = d.it.id; if (!seen.has(k)) seen.set(k, { d, n: 0 }); seen.get(k).n++; }
+      const list = [...seen.values()].sort((a, b) => (ORDER.indexOf(a.d.it.cat) - ORDER.indexOf(b.d.it.cat)) || b.d.it.price - a.d.it.price);
+      const maxRow = Math.max(1.2, Math.sqrt(list.length) * .42);
+      let x = 0, z = 0, rowD = 0, rows = [[]], maxX = 0;
+      const cells = list.map(e => {
+        const it = e.d.it, end = it.mount === 'end';
+        const w = end ? .22 : Math.max(it.dim[0] * MM, .2), dd = end ? .2 : it.dim[2] * MM;
+        if (x > 0 && x + w > maxRow) { x = 0; z += rowD + .16; rowD = 0; }
+        const c = { e, x: x + w / 2, z: z + dd / 2, w, dd };
+        x += w + .1; rowD = Math.max(rowD, dd); maxX = Math.max(maxX, x - .1);
+        return c;
+      });
+      const depth = z + rowD;
+      for (const c of cells) {
+        const it = c.e.d.it, end = it.mount === 'end';
+        let m;
+        if (end) m = endMesh(it);
+        else {
+          const h = it.u ? it.u * U - .001 : it.dim[1] * MM;
+          m = devMesh(it, it.dim[0], h / MM, it.dim[2], it.mount !== 'rack');
+          m.position.y = h / 2;
+        }
+        m.position.x = c.x - maxX / 2; m.position.z = c.z - depth / 2;
+        tag(m, c.e.d); world.add(m);
+        const sp = label((c.e.n > 1 ? c.e.n + '× ' : '') + it.name);
+        sp.position.set(m.position.x, .012, m.position.z + c.dd / 2 + .05); world.add(sp);
+      }
+      frame = { h: .3, w: maxX, d: depth, cx: 0, parts: true, r: Math.hypot(maxX + .3, depth + .3) / 2 };
+      setView(view, true);
+      applySel();
+    }
+
     function roundedPath(raw, r) {
       const pts = raw.filter((p, i) => i === 0 || p.distanceTo(raw[i - 1]) > 1e-5);
       const path = new T.CurvePath();
@@ -341,7 +391,16 @@
       view = v;
       const H = Math.max(frame.h, .3), W = Math.max(frame.w, .5), cx = frame.cx || 0;
       const fit = Math.max(H / (2 * Math.tan(camera.fov * Math.PI / 360)), W / (2 * Math.tan(camera.fov * Math.PI / 360) * camera.aspect)) * (H > W ? 1.32 : 1.05);
-      const tgt = new T.Vector3(cx, H * .42, 0);
+      const tgt = new T.Vector3(cx, frame.parts ? 0 : H * .42, 0);
+      if (frame.parts) {
+        const half = Math.min(camera.fov / 2, Math.atan(Math.tan(camera.fov * Math.PI / 360) * camera.aspect) * 180 / Math.PI) * Math.PI / 180;
+        const dist = frame.r / Math.sin(half) * .92;
+        const dir = v === 'front' ? new T.Vector3(0, .35, 1) : v === 'top' ? new T.Vector3(0, 1, .08) : new T.Vector3(.12, .72, .72);
+        const pos = tgt.clone().add(dir.normalize().multiplyScalar(dist));
+        if (instant || matchMedia('(prefers-reduced-motion: reduce)').matches) { camera.position.copy(pos); controls.target.copy(tgt); tween = null; }
+        else tween = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: tgt, k: 0 };
+        return;
+      }
       const pos = v === 'front' ? new T.Vector3(cx, H * .5, fit + frame.d / 2)
         : v === 'top' ? new T.Vector3(cx, H + fit * .9, frame.d * .9)
           : new T.Vector3(cx + fit * .5, H * .45 + fit * .38, fit * .82);
