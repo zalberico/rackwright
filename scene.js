@@ -109,6 +109,8 @@
       } else if (look === 'pdu') {
         g.fillStyle = '#d9dadc'; g.fillRect(W * .03, H * .25, W * .08, H * .5);
         for (let i = 0; i < 8; i++) { const x = W * .16 + i * W * .1; g.fillStyle = '#0e0f11'; g.fillRect(x, H * .2, W * .06, H * .6); g.fillStyle = i % 3 ? '#56d18b' : '#2a2c30'; g.fillRect(x + W * .065, H * .3, s * 1.6, s * 1.6); }
+      } else if (look === 'patch') {
+        for (let i = 0; i < 24; i++) { const x = W * .07 + i * W * .036, r = i % 2; g.fillStyle = '#17181b'; g.fillRect(x, H * (.22 + r * .0), W * .026, H * .5); }
       } else if (look === 'modem') {
         g.fillStyle = '#4da3ff'; g.fillRect(W * .5 - 4 * s, H * .45, 8 * s, 1.5 * s);
       } else {
@@ -177,6 +179,11 @@
       } else if (L === 'doorbell' || L === 'reader') {
         const m = rbox(.045, .13, .025, .01, L === 'reader' ? M.dark : M.white); m.position.y = .065; g.add(m);
         const l = new T.Mesh(new T.CircleGeometry(.01, 20), L === 'reader' ? M.acc : M.lens); l.position.set(0, .095, .0131); g.add(l);
+      } else if (L === 'sensor') {
+        const m = rbox(.03, .07, .02, .006, M.white); m.position.y = .035; g.add(m);
+      } else if (L === 'phone') {
+        const m = rbox(.18, .03, .14, .01, M.dark); m.position.y = .02; m.rotation.x = -.35; g.add(m);
+        const scr = new T.Mesh(new T.PlaneGeometry(.12, .08), new T.MeshStandardMaterial({ color: 0x2a3b55, emissive: 0x1c2c44, roughness: .2 })); scr.position.set(0, .041, .005); scr.rotation.x = -Math.PI / 2 - .35 + Math.PI / 2 - Math.PI / 2; g.add(scr);
       } else if (L === 'u5g') {
         const m = rbox(.09, .14, .03, .01, M.white); m.position.y = .07; g.add(m);
       } else {
@@ -189,7 +196,8 @@
     function rackMesh(rack) {
       const g = new T.Group();
       const W = rack.w * MM, D = rack.d * MM, Hin = rack.u * U, floor = rack.style === 'floor';
-      const base = floor ? .09 : .02, top = base + Hin, mat = floor ? M.gph : M.alu, post = .018;
+      const wall = rack.style === 'wall'; if (wall) rack = Object.assign({}, rack);
+      const base = floor ? .09 : .02, top = base + Hin, mat = floor || wall ? M.gph : M.alu, post = .018;
       const H = top + (floor ? .04 : .016);
       for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
         const p = box(post, H - base * (floor ? 0 : 1), post, mat); p.position.set(sx * (W / 2 - post / 2), (H + (floor ? 0 : base)) / 2, sz * (D / 2 - post / 2)); g.add(p);
@@ -207,7 +215,7 @@
       if (floor) {
         for (const sx of [-1, 1]) { const sp = new T.Mesh(new T.BoxGeometry(.004, H - .1, D - .04), new T.MeshStandardMaterial({ color: 0x1d1f22, transparent: true, opacity: .25, metalness: .5, roughness: .4 })); sp.position.set(sx * (W / 2 - .002), H / 2 + .03, 0); g.add(sp); }
         for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const c = new T.Mesh(new T.CylinderGeometry(.025, .025, .03, 20), M.dark); c.rotation.z = Math.PI / 2; c.position.set(sx * (W / 2 - .06), .025, sz * (D / 2 - .06)); g.add(c); }
-      } else {
+      } else if (!wall) {
         for (const sx of [-1, 1]) { const h = new T.Mesh(new T.TorusGeometry(.04, .007, 10, 30, Math.PI), mat); h.position.set(sx * (W / 2 - .03), top + .012, 0); h.rotation.y = Math.PI / 2; h.castShadow = true; g.add(h); }
       }
       return { g, base, frontZ: D / 2 - .03, W, D, H };

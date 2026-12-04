@@ -2,11 +2,11 @@
 (function (root) {
   const U = 44.45, SHELF_W = 440;
   const SPEED = { p1: 1, p25: 2.5, p10: 10, sfp: 10, s28: 25 };
-  const RANK = { internet: 0, gateway: 1, agg: 2, switch: 3, storage: 5, compute: 6, pdu: 8, rps: 8.5, ups: 9 };
+  const RANK = { internet: 0, gateway: 1, agg: 2, switch: 3, rackacc: 3.5, storage: 5, access: 5, compute: 6, pdu: 8, rps: 8.5, ups: 9 };
 
   function rankOf(it) {
     if (it.cat === 'switch' && it.look === 'agg') return RANK.agg;
-    if (it.cat === 'power') return it.id === 'ups2u' ? RANK.ups : it.id === 'rps' ? RANK.rps : RANK.pdu;
+    if (it.cat === 'power') return it.look === 'ups' ? RANK.ups : it.id === 'rps' ? RANK.rps : RANK.pdu;
     return RANK[it.cat] ?? 5;
   }
   function zoneOf(it) {
@@ -122,7 +122,7 @@
     const racks = cat.racks;
     let rack = racks.find(r => r.id === rackChoice);
     const auto = !rack;
-    if (!rack) rack = racks.find(r => r.u >= needU && r.usableD >= maxD && !(r.id === 'mini12' && !fitsSeam(slots))) || racks[racks.length - 1];
+    if (!rack) rack = racks.find(r => r.status !== 'soldout' && r.u >= needU && r.usableD >= maxD && !(r.id === 'mini12' && !fitsSeam(slots))) || racks[racks.length - 1];
     // network and compute fill from the top; power (PDU, UPS) sits at the bottom, heaviest lowest
     // stacked mini racks have a seam at 6U that nothing can straddle
     const seam = rack.id === 'mini12' ? 6 : null;
@@ -156,7 +156,7 @@
     const consumers = [];
     for (const d of all) {
       const it = d.it;
-      if (!it.need || it.need === 'wifi') continue;
+      if (!it.need || it.need === 'wifi' || it.need === 'radio') continue;
       consumers.push({ key: d.key, d, need: +it.need, poe: it.poeDraw || 0, media: it.cat === 'compute' || it.mount === 'end' ? ['rj', 'sfp'] : ['sfp', 'rj'], rjOnly: it.cat === 'compute' || it.mount === 'end' });
     }
     consumers.sort((a, b) => (b.poe > 0) - (a.poe > 0) || b.need - a.need || b.poe - a.poe);
@@ -187,6 +187,10 @@
     if (nStudio > 1) checks.push({ lvl: 'ok', t: 'For clustering Mac Studios, link them with Thunderbolt 5 cables as well as Ethernet.' });
     const compute = all.filter(d => d.it.cat === 'compute');
     if (compute.length && !counts.pdupro) checks.push({ lvl: 'warn', t: 'Compute draws more than a rack UPS can carry. A PDU Pro gives it metered wall power.' });
+    if (all.some(d => d.it.need === 'radio') && !counts.slgw && !counts.slg2ha) checks.push({ lvl: 'warn', t: 'SuperLink sensors need a SuperLink gateway to talk to.' });
+    const sold = [...new Set(all.filter(d => d.it.status === 'soldout').map(d => d.it.name))];
+    if (sold.length) checks.push({ lvl: 'warn', t: `Sold out right now: ${sold.join(', ')}.` });
+    if (rack.status === 'soldout') checks.push({ lvl: 'warn', t: `The ${rack.name} is sold out right now.` });
     const fans = all.filter(d => d.it.fan && d.it.mount !== 'end').length;
     const uplinkSlow = links.filter(l => l.uplink && l.speed < 10);
     if (uplinkSlow.length) checks.push({ lvl: 'warn', t: 'A switch uplink runs below 10G; it will be the bottleneck.' });
@@ -197,7 +201,7 @@
     const onBattery = all.filter(d => ['gateway', 'switch', 'internet'].includes(d.it.cat) && d.it.mount !== 'end' || ['unvr', 'unvrpro'].includes(d.it.id));
     const batLoad = onBattery.reduce((s, d) => s + (d.it.power || 0), 0) + poeUsed;
     let runtime = null;
-    const ups = all.find(d => d.it.id === 'ups2u');
+    const ups = all.find(d => d.it.wh);
     if (ups) {
       runtime = batLoad ? Math.round(ups.it.wh * 0.85 / batLoad * 60) : null;
       if (onBattery.length > 4) checks.push({ lvl: 'warn', t: `UPS 2U has 4 battery outlets; ${onBattery.length} network devices want one.` });

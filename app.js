@@ -2,7 +2,7 @@
   const $ = s => document.querySelector(s);
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const usd = n => '$' + Math.round(n).toLocaleString('en-US');
-  const CATS = [['all', 'All'], ['gateway', 'Gateways'], ['switch', 'Switches'], ['storage', 'Storage & NVR'], ['power', 'Power'], ['internet', 'Internet'], ['compute', 'Compute'], ['wifi', 'WiFi'], ['camera', 'Cameras'], ['access', 'Access & more']];
+  const CATS = [['all', 'All'], ['gateway', 'Gateways'], ['switch', 'Switches'], ['storage', 'Storage & NVR'], ['power', 'Power'], ['internet', 'Internet'], ['compute', 'Compute'], ['wifi', 'WiFi'], ['camera', 'Cameras & Protect'], ['alarm', 'Alarm & sensors'], ['access', 'Door access'], ['talkav', 'Talk & AV'], ['rackacc', 'Rack panels']];
   let cat, sc, counts = {}, rackChoice = "auto", filter = "all", undoStack = [], lastPlan = null;
 
   const save = () => { try { localStorage.setItem('rackwright', JSON.stringify({ counts, rackChoice })); } catch (e) { } };
@@ -46,9 +46,9 @@
     const groups = CATS.slice(1).map(([k, n]) => [n, items.filter(i => i.cat === k)]).filter(g => g[1].length);
     $('#list').innerHTML = groups.map(([n, list]) => `<div class="grp">${esc(n)}</div>` + list.map(it => {
       const c = counts[it.id] || 0;
-      return `<div class="it${c ? ' on' : ''}" id="it-${it.id}"><h3>${esc(it.name)}${it.third ? '<span class="tag">non-UniFi</span>' : ''}</h3>
+      return `<div class="it${c ? ' on' : ''}" id="it-${it.id}"><h3>${esc(it.name)}${it.third ? '<span class="tag">non-UniFi</span>' : ''}${it.status === 'soldout' ? '<span class="tag">Sold out</span>' : it.status === 'soon' ? '<span class="tag">Coming soon</span>' : ''}</h3>
         <div class="step">${c ? `<button data-d="${it.id}" aria-label="Remove one ${esc(it.name)}">−</button><span class="num">${c}</span>` : ''}<button class="add" data-a="${it.id}" aria-label="Add ${esc(it.name)}">+</button></div>
-        <p>${esc(it.spec)} · <span class="pr num">${usd(it.price)}</span>${it.mount === 'end' ? ' · outside the rack' : ''}</p></div>`;
+        <p>${esc(it.spec)} · <span class="pr num">${usd(it.price)}</span>${it.mount === 'end' ? ' · outside the rack' : ''}${it.v ? '' : ' · <span title="Specs are an estimate pending verification">≈ specs</span>'}</p></div>`;
     }).join('')).join('') || '<p style="color:var(--mute)">Nothing matches that search.</p>';
   }
 
@@ -122,7 +122,7 @@
   fetch('catalog.json').then(r => r.json()).then(c => {
     cat = c;
     $('#preset').insertAdjacentHTML('beforeend', cat.presets.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join(''));
-    $('#rackSel').insertAdjacentHTML('beforeend', cat.racks.map(r => `<option value="${esc(r.id)}">${esc(r.name)}</option>`).join(''));
+    $('#rackSel').insertAdjacentHTML('beforeend', cat.racks.map(r => `<option value="${esc(r.id)}">${esc(r.name)}${r.status === 'soldout' ? ' (sold out)' : ''}</option>`).join(''));
     $('#catNote').textContent = `${cat.items.length} products. ` + footText();
     $('#foot').textContent = footText();
     drawChips();

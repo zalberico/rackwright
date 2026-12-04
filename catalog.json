@@ -1,97 +1,4187 @@
 {
-  "pricesChecked": "2026-11-02",
-  "note": "US list prices. Dimensions are W x H x D in mm. v:true = checked against the maker's spec page; otherwise an estimate pending verification. PoE draw is the device's typical maximum.",
-  "racks": [
-    {"id":"mini6","name":"Toolless Mini Rack 6U","sku":"U-Rack-6U-TL","u":6,"w":519,"d":460,"usableD":430,"price":299,"style":"mini"},
-    {"id":"mini12","name":"Two Mini Racks, stacked (12U)","sku":"2x U-Rack-6U-TL + Stacking Kit","u":12,"w":519,"d":460,"usableD":430,"price":677,"style":"mini","parts":[["Toolless Mini Rack 6U",2,299],["Rack Stacking Kit",1,79]]},
-    {"id":"floor42","name":"42U Floor Rack, 800 mm","sku":"UACC-Rack-42U-800","u":42,"w":600,"d":800,"usableD":740,"price":999,"style":"floor"}
-  ],
-  "accessories": {
-    "shelf":{"name":"Toolless Shelf (fixed)","price":49},
-    "kits":{"promax16poe":["Pro Max 16 Rack Mount Kit",49],"promax16":["Pro Max 16 Rack Mount Kit",49],"ucgi":["UCG-Industrial Rack Kit",69],"aikey":["AI Key Rack Kit",79]}
+ "pricesChecked": "2026-11-02",
+ "note": "US list prices. Dimensions are W x H x D in mm. v:true = checked against the maker's spec page; otherwise an estimate pending verification. PoE draw is the device's typical maximum.",
+ "racks": [
+  {
+   "id": "mini6",
+   "name": "Toolless Mini Rack 6U",
+   "sku": "U-Rack-6U-TL",
+   "u": 6,
+   "w": 519,
+   "d": 460,
+   "usableD": 430,
+   "price": 299,
+   "style": "mini"
   },
-  "items": [
-    {"id":"udmpro","cat":"gateway","name":"Dream Machine Pro","sku":"UDM-Pro","mount":"rack","u":1,"dim":[442.4,43.7,285.6],"price":379,"ports":{"p1":8,"sfp":1},"wan":"p1+sfp","power":33,"fan":true,"look":"gw","spec":"3.5 Gbps IPS, 8x 1G, 10G SFP+, HDD bay","v":false},
-    {"id":"udmse","cat":"gateway","name":"Dream Machine SE","sku":"UDM-SE","mount":"rack","u":1,"dim":[442.4,43.7,285.6],"price":499,"ports":{"p1":8,"sfp":1},"poe":{"ports":8,"budget":180},"wan":"p25+sfp","power":250,"fan":true,"look":"gw","spec":"UDM-Pro plus 8 PoE ports, 2.5G WAN","v":false},
-    {"id":"udmpm","cat":"gateway","name":"Dream Machine Pro Max","sku":"UDM-Pro-Max","mount":"rack","u":1,"dim":[442.4,43.7,285.6],"price":599,"ports":{"p1":8,"sfp":1},"wan":"p25+sfp","power":60,"fan":true,"look":"gw","spec":"5 Gbps IPS, 2 HDD bays, 10G SFP+","v":true},
-    {"id":"ucgf","cat":"gateway","name":"Cloud Gateway Fiber","sku":"UCG-Fiber","mount":"desk","dim":[212.8,30,127.6],"price":279,"ports":{"p25":4,"sfp":1},"poe":{"ports":1,"budget":30},"wan":"p10","power":30,"fan":false,"look":"gwsm","spec":"10G WAN, 4x 2.5G, 2x SFP+, NVMe for Protect","v":true},
-    {"id":"ucgmax","cat":"gateway","name":"Cloud Gateway Max","sku":"UCG-Max","mount":"desk","dim":[212.8,30,127.6],"price":279,"ports":{"p25":4},"wan":"p25","power":20,"fan":false,"look":"gwsm","spec":"2.3 Gbps IPS, 5x 2.5G","v":false},
-    {"id":"ucgu","cat":"gateway","name":"Cloud Gateway Ultra","sku":"UCG-Ultra","mount":"desk","dim":[141.8,30,127.6],"price":129,"ports":{"p1":4},"wan":"p25","power":12,"fan":false,"look":"gwsm","spec":"1 Gbps IPS, 4x 1G LAN","v":false},
-    {"id":"ucgi","cat":"gateway","name":"Cloud Gateway Industrial","sku":"UCG-Industrial","mount":"rack","u":1,"kit":true,"dim":[442.4,43.7,200],"price":579,"ports":{"p25":8,"p10":1,"sfp":1},"poe":{"ports":8,"budget":350},"wan":"sfp","power":420,"fan":false,"look":"gw","spec":"Fanless, 10G, 350 W PoE (rack kit added)","v":false},
-
-    {"id":"proxg8","cat":"switch","name":"Pro XG 8 PoE","sku":"USW-Pro-XG-8-PoE","mount":"desk","dim":[210.4,43.7,173.8],"price":499,"ports":{"p10":8,"sfp":2},"poe":{"ports":8,"budget":155},"power":61,"fan":true,"look":"sw","spec":"8x 10G PoE++, 2x SFP+, 155 W","v":true},
-    {"id":"flexxg","cat":"switch","name":"Flex XG","sku":"USW-Flex-XG","mount":"desk","dim":[205,43,135],"price":299,"ports":{"p10":4,"p1":1},"power":20,"fan":false,"look":"sw","spec":"4x 10G, fanless, PoE-powered","v":false},
-    {"id":"flex25poe","cat":"switch","name":"Flex 2.5G PoE","sku":"USW-Flex-2.5G-8-PoE","mount":"desk","dim":[205,43,135],"price":199,"ports":{"p25":8,"p10":1},"poe":{"ports":8,"budget":115},"power":25,"fan":false,"look":"sw","spec":"8x 2.5G PoE++, 10G uplink","v":false},
-    {"id":"flexmini25","cat":"switch","name":"Flex Mini 2.5G","sku":"USW-Flex-Mini-2.5G","mount":"desk","dim":[118,21,95],"price":49,"ports":{"p25":5},"power":6,"fan":false,"look":"swsm","spec":"5x 2.5G, palm-sized","v":false},
-    {"id":"promax16poe","cat":"switch","name":"Pro Max 16 PoE","sku":"USW-Pro-Max-16-PoE","mount":"rack","u":1,"kit":true,"dim":[442.4,43.7,200],"price":399,"ports":{"p25":4,"p1":12,"sfp":2},"poe":{"ports":16,"budget":180},"power":30,"fan":true,"look":"sw","spec":"4x 2.5G + 12x 1G PoE, 180 W (rack kit added)","v":false},
-    {"id":"promax24","cat":"switch","name":"Pro Max 24","sku":"USW-Pro-Max-24","mount":"rack","u":1,"dim":[442.4,43.7,285.6],"price":449,"ports":{"p25":8,"p1":16,"sfp":2},"power":25,"fan":false,"look":"sw","spec":"8x 2.5G + 16x 1G, Etherlighting","v":false},
-    {"id":"promax24poe","cat":"switch","name":"Pro Max 24 PoE","sku":"USW-Pro-Max-24-PoE","mount":"rack","u":1,"dim":[442.4,43.7,285.6],"price":799,"ports":{"p25":8,"p1":16,"sfp":2},"poe":{"ports":24,"budget":400},"power":45,"fan":true,"look":"sw","spec":"8x 2.5G + 16x 1G PoE, 400 W","v":false},
-    {"id":"promax48poe","cat":"switch","name":"Pro Max 48 PoE","sku":"USW-Pro-Max-48-PoE","mount":"rack","u":1,"dim":[442.4,43.7,400],"price":1299,"ports":{"p25":16,"p1":32,"sfp":4},"poe":{"ports":48,"budget":720},"power":60,"fan":true,"look":"sw","spec":"16x 2.5G + 32x 1G PoE, 720 W","v":false},
-    {"id":"prohd24","cat":"switch","name":"Pro HD 24","sku":"USW-Pro-HD-24","mount":"rack","u":1,"dim":[442.4,43.7,285.6],"price":599,"ports":{"p10":2,"p25":22,"sfp":4},"power":40,"fan":true,"look":"sw","spec":"2x 10G + 22x 2.5G, 4x SFP+","v":false},
-    {"id":"prohd24poe","cat":"switch","name":"Pro HD 24 PoE","sku":"USW-Pro-HD-24-PoE","mount":"rack","u":1,"dim":[442.4,43.7,400],"price":999,"ports":{"p10":2,"p25":22,"sfp":4},"poe":{"ports":24,"budget":600},"power":60,"fan":true,"look":"sw","spec":"2x 10G + 22x 2.5G PoE++, 600 W","v":false},
-    {"id":"proxg24poe","cat":"switch","name":"Pro XG 24 PoE","sku":"USW-Pro-XG-24-PoE","mount":"rack","u":1,"dim":[442.4,43.7,400],"price":1799,"ports":{"p10":16,"p25":8,"s28":2},"poe":{"ports":24,"budget":720},"power":90,"fan":true,"look":"sw","spec":"10G and 2.5G PoE, 25G uplinks, 720 W","v":false},
-    {"id":"usw24poe","cat":"switch","name":"Switch 24 PoE","sku":"USW-24-PoE","mount":"rack","u":1,"dim":[442.4,43.7,200],"price":379,"ports":{"p1":24,"sfp":2},"poe":{"ports":16,"budget":95},"power":20,"fan":false,"look":"sw","spec":"24x 1G (16 PoE), fanless","v":false},
-    {"id":"agg","cat":"switch","name":"Aggregation","sku":"USW-Aggregation","mount":"rack","u":1,"dim":[442.4,43.7,200],"price":269,"ports":{"sfp":8},"power":20,"fan":false,"look":"agg","spec":"8x 10G SFP+, fanless","v":false},
-    {"id":"proxgagg","cat":"switch","name":"Pro XG Aggregation","sku":"USW-Pro-XG-Aggregation","mount":"rack","u":1,"dim":[442.4,43.7,400],"price":2499,"ports":{"s28":32},"power":120,"fan":true,"look":"agg","spec":"32x 25G SFP28, 100G uplinks","v":false},
-    {"id":"mc","cat":"switch","name":"Mission Critical","sku":"USW-Mission-Critical","mount":"rack","u":1,"dim":[442.4,43.7,285.6],"price":999,"ports":{"p1":8},"poe":{"ports":8,"budget":120},"power":150,"fan":true,"look":"sw","spec":"8x 1G PoE with 368 Wh battery","v":false},
-
-    {"id":"unaspro","cat":"storage","name":"UNAS Pro","sku":"UNAS-Pro","mount":"rack","u":2,"dim":[442.4,88,400],"price":499,"ports":{"p1":1,"sfp":1},"need":"10","power":70,"fan":true,"look":"nas","bays":7,"spec":"7 bays, 10G SFP+","v":false},
-    {"id":"unaspro4","cat":"storage","name":"UNAS Pro 4","sku":"UNAS-Pro-4","mount":"rack","u":1,"dim":[442.4,43.7,400],"price":499,"need":"10","power":60,"fan":true,"look":"nas","bays":4,"spec":"4 bays, 10G","v":false},
-    {"id":"unaspro8","cat":"storage","name":"UNAS Pro 8","sku":"UNAS-Pro-8","mount":"rack","u":2,"dim":[442.4,88,400],"price":799,"need":"10","power":90,"fan":true,"look":"nas","bays":8,"spec":"8 bays, 10G","v":false},
-    {"id":"unas4","cat":"storage","name":"UNAS 4","sku":"UNAS-4","mount":"desk","dim":[180,190,230],"price":379,"need":"2.5","power":45,"fan":true,"look":"nasdesk","bays":4,"spec":"4 bays, 2.5G, NVMe cache","v":false},
-    {"id":"unas2","cat":"storage","name":"UNAS 2","sku":"UNAS-2","mount":"desk","dim":[110,190,230],"price":199,"need":"2.5","power":25,"fan":true,"look":"nasdesk","bays":2,"spec":"2 bays, 2.5G","v":false},
-    {"id":"unvr","cat":"storage","name":"Network Video Recorder","sku":"UNVR","mount":"rack","u":1,"dim":[442.4,43.7,400],"price":299,"need":"10","power":50,"fan":true,"look":"nas","bays":4,"spec":"Protect NVR, 4 bays","v":false},
-    {"id":"unvrpro","cat":"storage","name":"NVR Pro","sku":"UNVR-Pro","mount":"rack","u":2,"dim":[442.4,88,400],"price":499,"need":"10","power":80,"fan":true,"look":"nas","bays":7,"spec":"Protect NVR, 7 bays","v":false},
-    {"id":"aikey","cat":"storage","name":"AI Key","sku":"UNVR-AI-Key","mount":"rack","u":1,"kit":true,"dim":[442.4,43.7,200],"price":799,"need":"10","power":60,"fan":true,"look":"gw","spec":"Natural-language search for Protect (rack kit added)","v":false},
-
-    {"id":"ups2u","cat":"power","name":"UPS 2U","sku":"UPS-2U","mount":"rack","u":2,"dim":[442.4,88,400],"price":279,"need":"1","wh":216,"outlets":"4 battery + 4 surge","power":0,"fan":true,"look":"ups","spec":"216 Wh, 4 battery outlets","v":false},
-    {"id":"pdupro","cat":"power","name":"SmartPower PDU Pro","sku":"USP-PDU-Pro","mount":"rack","u":1,"dim":[442.4,43.7,200],"price":279,"need":"1","power":0,"fan":false,"look":"pdu","spec":"Per-outlet metering and switching","v":false},
-    {"id":"rps","cat":"power","name":"Redundant Power System","sku":"USP-RPS","mount":"rack","u":1,"dim":[442.4,43.7,285.6],"price":399,"power":0,"fan":true,"look":"pdu","spec":"Backup DC power for UniFi gear","v":false},
-    {"id":"upstower","cat":"power","name":"UPS Tower","sku":"UPS-Tower","mount":"floor","dim":[100,230,300],"price":159,"need":"1","power":0,"fan":false,"look":"tower","spec":"Desk UPS, sits beside the rack","v":false},
-
-    {"id":"uci","cat":"internet","name":"UniFi Cable Internet","sku":"UCI","mount":"desk","dim":[160,32,120],"price":279,"power":15,"fan":false,"look":"modem","spec":"Multi-gig DOCSIS modem","v":false},
-    {"id":"u5g","cat":"internet","name":"5G Backup","sku":"U5G","mount":"end","price":99,"need":"1","poeDraw":10,"look":"u5g","spec":"5G RedCap backup WAN, PoE","v":false},
-    {"id":"u5gmax","cat":"internet","name":"5G Max","sku":"U5G-Max","mount":"end","price":399,"need":"2.5","poeDraw":25,"look":"u5g","spec":"Full 5G backup or primary WAN","v":false},
-
-    {"id":"spark","cat":"compute","name":"NVIDIA DGX Spark","sku":"DGX Spark 128GB","mount":"desk","dim":[150,50.5,150],"price":4699,"need":"10","power":240,"fan":true,"look":"spark","spec":"GB10, 128 GB unified, 10G + 2x QSFP","third":true,"v":true},
-    {"id":"studiomax","cat":"compute","name":"Mac Studio (M5 Max)","sku":"Mac Studio M5 Max","mount":"desk","dim":[197,95,197],"price":2499,"need":"10","power":300,"fan":true,"look":"studio","spec":"Starts at 36 GB, 10G Ethernet","third":true,"v":false},
-    {"id":"studioultra","cat":"compute","name":"Mac Studio (M5 Ultra)","sku":"Mac Studio M5 Ultra","mount":"desk","dim":[197,95,197],"price":5499,"need":"10","power":480,"fan":true,"look":"studio","spec":"Starts at 96 GB, 10G Ethernet","third":true,"v":false},
-    {"id":"studio512","cat":"compute","name":"Mac Studio (M5 Ultra, 512 GB)","sku":"Mac Studio M5 Ultra 512GB","mount":"desk","dim":[197,95,197],"price":22299,"need":"10","power":480,"fan":true,"look":"studio","spec":"512 GB unified memory, 10G Ethernet","third":true,"v":false},
-
-    {"id":"u7proxgs","cat":"wifi","name":"U7 Pro XGS","sku":"U7-Pro-XGS","mount":"end","price":299,"need":"10","poeDraw":32,"look":"ap","spec":"WiFi 7, 8 streams, 10G","v":false},
-    {"id":"e7","cat":"wifi","name":"E7","sku":"E7","mount":"end","price":499,"need":"10","poeDraw":45,"look":"ap","spec":"WiFi 7 enterprise, 10 streams, 10G","v":false},
-    {"id":"u7promax","cat":"wifi","name":"U7 Pro Max","sku":"U7-Pro-Max","mount":"end","price":279,"need":"2.5","poeDraw":25,"look":"ap","spec":"WiFi 7, 8 streams, 2.5G","v":false},
-    {"id":"u7proxg","cat":"wifi","name":"U7 Pro XG","sku":"U7-Pro-XG","mount":"end","price":199,"need":"10","poeDraw":22,"look":"ap","spec":"WiFi 7, 6 streams, 10G","v":false},
-    {"id":"u7pro","cat":"wifi","name":"U7 Pro","sku":"U7-Pro","mount":"end","price":189,"need":"2.5","poeDraw":21,"look":"ap","spec":"WiFi 7, 6 streams, 2.5G","v":false},
-    {"id":"u7lite","cat":"wifi","name":"U7 Lite","sku":"U7-Lite","mount":"end","price":99,"need":"2.5","poeDraw":13,"look":"ap","spec":"WiFi 7, 2.5G","v":false},
-    {"id":"u7prowall","cat":"wifi","name":"U7 Pro Wall","sku":"U7-Pro-Wall","mount":"end","price":199,"need":"2.5","poeDraw":22,"look":"apwall","spec":"WiFi 7 wall mount, 2.5G","v":false},
-    {"id":"u7proxgwall","cat":"wifi","name":"U7 Pro XG Wall","sku":"U7-Pro-XG-Wall","mount":"end","price":279,"need":"10","poeDraw":30,"look":"apwall","spec":"WiFi 7 wall mount, 10G","v":false},
-    {"id":"u7inwall","cat":"wifi","name":"U7 In-Wall","sku":"U7-IW","mount":"end","price":149,"need":"2.5","poeDraw":22,"look":"apwall","spec":"WiFi 7 in-wall with PoE passthrough","v":false},
-    {"id":"u7mesh","cat":"wifi","name":"U7 Mesh","sku":"U7-Mesh","mount":"end","price":199,"need":"2.5","poeDraw":18,"look":"apmesh","spec":"WiFi 7 indoor/outdoor mesh","v":false},
-    {"id":"u7prooutdoor","cat":"wifi","name":"U7 Pro Outdoor","sku":"U7-Pro-Outdoor","mount":"end","price":279,"need":"2.5","poeDraw":25,"look":"apmesh","spec":"IP67, 6 GHz with AFC","v":false},
-    {"id":"ux7","cat":"wifi","name":"Express 7","sku":"UX7","mount":"end","price":199,"need":"10","poeDraw":0,"look":"express","spec":"WiFi 7 mesh node, 10G, wall power","v":false},
-
-    {"id":"g6bullet","cat":"camera","name":"G6 Bullet","sku":"UVC-G6-Bullet","mount":"end","price":199,"need":"1","poeDraw":9,"look":"bullet","spec":"4K, AI detection","v":false},
-    {"id":"g6turret","cat":"camera","name":"G6 Turret","sku":"UVC-G6-Turret","mount":"end","price":199,"need":"1","poeDraw":9,"look":"turret","spec":"4K turret","v":false},
-    {"id":"g6dome","cat":"camera","name":"G6 Dome","sku":"UVC-G6-Dome","mount":"end","price":279,"need":"1","poeDraw":10,"look":"dome","spec":"4K vandal-resistant dome","v":false},
-    {"id":"g6probullet","cat":"camera","name":"G6 Pro Bullet","sku":"UVC-G6-Pro-Bullet","mount":"end","price":479,"need":"1","poeDraw":13,"look":"bullet","spec":"4K, optical zoom","v":false},
-    {"id":"g6prodome","cat":"camera","name":"G6 Pro Dome","sku":"UVC-G6-Pro-Dome","mount":"end","price":499,"need":"1","poeDraw":13,"look":"dome","spec":"4K, optical zoom","v":false},
-    {"id":"g6ptz","cat":"camera","name":"G6 PTZ","sku":"UVC-G6-PTZ","mount":"end","price":399,"need":"1","poeDraw":25,"look":"ptz","spec":"Pan, tilt, zoom","v":false},
-    {"id":"g6instant","cat":"camera","name":"G6 Instant","sku":"UVC-G6-Ins","mount":"end","price":179,"need":"wifi","poeDraw":0,"look":"instant","spec":"WiFi camera, no cable","v":false},
-    {"id":"g6entry","cat":"camera","name":"G6 Entry","sku":"UVC-G6-Entry","mount":"end","price":249,"need":"1","poeDraw":8,"look":"doorbell","spec":"Door entry camera","v":false},
-    {"id":"doorbelllite","cat":"camera","name":"Doorbell Lite","sku":"UVC-G4-Doorbell-Lite","mount":"end","price":99,"need":"1","poeDraw":5,"look":"doorbell","spec":"PoE doorbell","v":false},
-    {"id":"aipro","cat":"camera","name":"AI Pro","sku":"UVC-AI-Pro","mount":"end","price":499,"need":"1","poeDraw":20,"look":"bullet","spec":"4K with on-camera AI","v":false},
-
-    {"id":"hubdoor","cat":"access","name":"Access Hub Door","sku":"UA-Hub-Door","mount":"end","price":199,"need":"1","poeDraw":20,"look":"hub","spec":"One door, powers its reader and lock","v":false},
-    {"id":"g3reader","cat":"access","name":"G3 Reader","sku":"UA-G3","mount":"end","price":159,"need":"1","poeDraw":4,"look":"reader","spec":"NFC and mobile unlock","v":false},
-    {"id":"viewport","cat":"access","name":"Viewport","sku":"UFP-Viewport","mount":"end","price":199,"need":"1","poeDraw":7,"look":"hub","spec":"Camera feeds on any HDMI screen","v":false},
-    {"id":"aiport","cat":"access","name":"AI Port","sku":"UP-AI-Port","mount":"end","price":199,"need":"1","poeDraw":12,"look":"hub","spec":"Adds AI detection to any camera","v":false}
-  ],
-  "presets": [
-    {"id":"quiet","name":"Quiet desk build","blurb":"A real 6U build: fanless gateway, 10G PoE switch, cable modem, a DGX Spark and battery backup.","items":{"uci":1,"ucgf":1,"proxg8":1,"spark":1,"ups2u":1,"u5g":1,"u7proxgs":1,"g6probullet":1}},
-    {"id":"sparks","name":"DGX Spark cluster","blurb":"Four Sparks on 10G with a Pro Max gateway, NAS for datasets and room to grow.","items":{"udmpm":1,"proxg8":1,"spark":4,"unaspro8":1,"pdupro":1,"ups2u":1,"u7proxgs":1}},
-    {"id":"studios","name":"Mac Studio AI lab","blurb":"Two 512 GB Mac Studios for generation plus two Sparks for prefill, all on 10G.","items":{"ucgf":1,"proxg8":1,"studio512":2,"spark":2,"pdupro":1,"ups2u":1,"u7proxgs":1}},
-    {"id":"home","name":"Whole-home pro","blurb":"Wired APs on every floor, cameras around the house, a door reader and an NVR.","items":{"udmpm":1,"prohd24poe":1,"unvr":1,"ups2u":1,"u7pro":3,"u7prowall":2,"g6bullet":4,"g6turret":2,"g6ptz":1,"g6entry":1,"hubdoor":1,"g3reader":1}},
-    {"id":"office","name":"Small office","blurb":"Forty people: Pro Max gateway, a 48-port PoE switch, NAS, cameras and door access.","items":{"udmpm":1,"promax48poe":1,"unaspro":1,"unvrpro":1,"pdupro":1,"ups2u":1,"u7promax":6,"g6dome":6,"g6bullet":4,"hubdoor":2,"g3reader":2,"viewport":1}}
-  ]
+  {
+   "id": "mini12",
+   "name": "Two Mini Racks, stacked (12U)",
+   "sku": "2x U-Rack-6U-TL + Stacking Kit",
+   "u": 12,
+   "w": 519,
+   "d": 460,
+   "usableD": 430,
+   "price": 677,
+   "style": "mini",
+   "parts": [
+    [
+     "Toolless Mini Rack 6U",
+     2,
+     299
+    ],
+    [
+     "Rack Stacking Kit",
+     1,
+     79
+    ]
+   ]
+  },
+  {
+   "id": "wall12",
+   "name": "12U Wall Rack",
+   "sku": "UACC-Rack-12U-Wall",
+   "u": 12,
+   "w": 600,
+   "d": 450,
+   "usableD": 420,
+   "price": 279,
+   "style": "wall",
+   "status": "soldout"
+  },
+  {
+   "id": "floor42",
+   "name": "42U Floor Rack, 800 mm",
+   "sku": "UACC-Rack-42U-800",
+   "u": 42,
+   "w": 600,
+   "d": 800,
+   "usableD": 740,
+   "price": 999,
+   "style": "floor"
+  }
+ ],
+ "accessories": {
+  "shelf": {
+   "name": "Toolless Shelf (fixed)",
+   "price": 49
+  },
+  "kits": {
+   "promax16poe": [
+    "Pro Max 16 Rack Mount Kit",
+    49
+   ],
+   "promax16": [
+    "Pro Max 16 Rack Mount Kit",
+    49
+   ],
+   "ucgi": [
+    "UCG-Industrial Rack Kit",
+    69
+   ],
+   "aikey": [
+    "AI Key Rack Kit",
+    79
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "udmpro",
+   "cat": "gateway",
+   "name": "Dream Machine Pro",
+   "sku": "UDM-Pro",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    285.6
+   ],
+   "price": 379,
+   "ports": {
+    "p1": 8,
+    "sfp": 1
+   },
+   "wan": "p1+sfp",
+   "power": 33,
+   "fan": true,
+   "look": "gw",
+   "spec": "3.5 Gbps IPS, 8x 1G, 10G SFP+, HDD bay",
+   "v": false
+  },
+  {
+   "id": "udmse",
+   "cat": "gateway",
+   "name": "Dream Machine SE",
+   "sku": "UDM-SE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    285.6
+   ],
+   "price": 499,
+   "ports": {
+    "p1": 8,
+    "sfp": 1
+   },
+   "poe": {
+    "ports": 8,
+    "budget": 180
+   },
+   "wan": "p25+sfp",
+   "power": 250,
+   "fan": true,
+   "look": "gw",
+   "spec": "UDM-Pro plus 8 PoE ports, 2.5G WAN",
+   "v": false
+  },
+  {
+   "id": "udmpm",
+   "cat": "gateway",
+   "name": "Dream Machine Pro Max",
+   "sku": "UDM-Pro-Max",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    285.6
+   ],
+   "price": 599,
+   "ports": {
+    "p1": 8,
+    "sfp": 1
+   },
+   "wan": "p25+sfp",
+   "power": 60,
+   "fan": true,
+   "look": "gw",
+   "spec": "5 Gbps IPS, 2 HDD bays, 10G SFP+",
+   "v": true
+  },
+  {
+   "id": "ucgf",
+   "cat": "gateway",
+   "name": "Cloud Gateway Fiber",
+   "sku": "UCG-Fiber",
+   "mount": "desk",
+   "dim": [
+    212.8,
+    30,
+    127.6
+   ],
+   "price": 279,
+   "ports": {
+    "p25": 4,
+    "sfp": 1
+   },
+   "poe": {
+    "ports": 1,
+    "budget": 30
+   },
+   "wan": "p10",
+   "power": 30,
+   "fan": false,
+   "look": "gwsm",
+   "spec": "10G WAN, 4x 2.5G, 2x SFP+, NVMe for Protect",
+   "v": true
+  },
+  {
+   "id": "ucgmax",
+   "cat": "gateway",
+   "name": "Cloud Gateway Max",
+   "sku": "UCG-Max",
+   "mount": "desk",
+   "dim": [
+    212.8,
+    30,
+    127.6
+   ],
+   "price": 279,
+   "ports": {
+    "p25": 4
+   },
+   "wan": "p25",
+   "power": 20,
+   "fan": false,
+   "look": "gwsm",
+   "spec": "2.3 Gbps IPS, 5x 2.5G",
+   "v": false
+  },
+  {
+   "id": "ucgu",
+   "cat": "gateway",
+   "name": "Cloud Gateway Ultra",
+   "sku": "UCG-Ultra",
+   "mount": "desk",
+   "dim": [
+    141.8,
+    30,
+    127.6
+   ],
+   "price": 129,
+   "ports": {
+    "p1": 4
+   },
+   "wan": "p25",
+   "power": 12,
+   "fan": false,
+   "look": "gwsm",
+   "spec": "1 Gbps IPS, 4x 1G LAN",
+   "v": false
+  },
+  {
+   "id": "ucgi",
+   "cat": "gateway",
+   "name": "Cloud Gateway Industrial",
+   "sku": "UCG-Industrial",
+   "mount": "rack",
+   "u": 1,
+   "kit": true,
+   "dim": [
+    442.4,
+    43.7,
+    200
+   ],
+   "price": 579,
+   "ports": {
+    "p25": 8,
+    "p10": 1,
+    "sfp": 1
+   },
+   "poe": {
+    "ports": 8,
+    "budget": 350
+   },
+   "wan": "sfp",
+   "power": 420,
+   "fan": false,
+   "look": "gw",
+   "spec": "Fanless, 10G, 350 W PoE (rack kit added)",
+   "v": false
+  },
+  {
+   "id": "proxg8",
+   "cat": "switch",
+   "name": "Pro XG 8 PoE",
+   "sku": "USW-Pro-XG-8-PoE",
+   "mount": "desk",
+   "dim": [
+    210.4,
+    43.7,
+    173.8
+   ],
+   "price": 499,
+   "ports": {
+    "p10": 8,
+    "sfp": 2
+   },
+   "poe": {
+    "ports": 8,
+    "budget": 155
+   },
+   "power": 61,
+   "fan": true,
+   "look": "sw",
+   "spec": "8x 10G PoE++, 2x SFP+, 155 W",
+   "v": true
+  },
+  {
+   "id": "flexxg",
+   "cat": "switch",
+   "name": "Flex XG",
+   "sku": "USW-Flex-XG",
+   "mount": "desk",
+   "dim": [
+    205,
+    43,
+    135
+   ],
+   "price": 299,
+   "ports": {
+    "p10": 4,
+    "p1": 1
+   },
+   "power": 20,
+   "fan": false,
+   "look": "sw",
+   "spec": "4x 10G, fanless, PoE-powered",
+   "v": false
+  },
+  {
+   "id": "flex25poe",
+   "cat": "switch",
+   "name": "Flex 2.5G PoE",
+   "sku": "USW-Flex-2.5G-8-PoE",
+   "mount": "desk",
+   "dim": [
+    205,
+    43,
+    135
+   ],
+   "price": 199,
+   "ports": {
+    "p25": 8,
+    "p10": 1
+   },
+   "poe": {
+    "ports": 8,
+    "budget": 115
+   },
+   "power": 25,
+   "fan": false,
+   "look": "sw",
+   "spec": "8x 2.5G PoE++, 10G uplink",
+   "v": false
+  },
+  {
+   "id": "flexmini25",
+   "cat": "switch",
+   "name": "Flex Mini 2.5G",
+   "sku": "USW-Flex-Mini-2.5G",
+   "mount": "desk",
+   "dim": [
+    118,
+    21,
+    95
+   ],
+   "price": 49,
+   "ports": {
+    "p25": 5
+   },
+   "power": 6,
+   "fan": false,
+   "look": "swsm",
+   "spec": "5x 2.5G, palm-sized",
+   "v": false
+  },
+  {
+   "id": "promax16poe",
+   "cat": "switch",
+   "name": "Pro Max 16 PoE",
+   "sku": "USW-Pro-Max-16-PoE",
+   "mount": "rack",
+   "u": 1,
+   "kit": true,
+   "dim": [
+    442.4,
+    43.7,
+    200
+   ],
+   "price": 399,
+   "ports": {
+    "p25": 4,
+    "p1": 12,
+    "sfp": 2
+   },
+   "poe": {
+    "ports": 16,
+    "budget": 180
+   },
+   "power": 30,
+   "fan": true,
+   "look": "sw",
+   "spec": "4x 2.5G + 12x 1G PoE, 180 W (rack kit added)",
+   "v": false
+  },
+  {
+   "id": "promax24",
+   "cat": "switch",
+   "name": "Pro Max 24",
+   "sku": "USW-Pro-Max-24",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    285.6
+   ],
+   "price": 449,
+   "ports": {
+    "p25": 8,
+    "p1": 16,
+    "sfp": 2
+   },
+   "power": 25,
+   "fan": false,
+   "look": "sw",
+   "spec": "8x 2.5G + 16x 1G, Etherlighting",
+   "v": false
+  },
+  {
+   "id": "promax24poe",
+   "cat": "switch",
+   "name": "Pro Max 24 PoE",
+   "sku": "USW-Pro-Max-24-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    285.6
+   ],
+   "price": 799,
+   "ports": {
+    "p25": 8,
+    "p1": 16,
+    "sfp": 2
+   },
+   "poe": {
+    "ports": 24,
+    "budget": 400
+   },
+   "power": 45,
+   "fan": true,
+   "look": "sw",
+   "spec": "8x 2.5G + 16x 1G PoE, 400 W",
+   "v": false
+  },
+  {
+   "id": "promax48poe",
+   "cat": "switch",
+   "name": "Pro Max 48 PoE",
+   "sku": "USW-Pro-Max-48-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 1299,
+   "ports": {
+    "p25": 16,
+    "p1": 32,
+    "sfp": 4
+   },
+   "poe": {
+    "ports": 48,
+    "budget": 720
+   },
+   "power": 60,
+   "fan": true,
+   "look": "sw",
+   "spec": "16x 2.5G + 32x 1G PoE, 720 W",
+   "v": false
+  },
+  {
+   "id": "prohd24",
+   "cat": "switch",
+   "name": "Pro HD 24",
+   "sku": "USW-Pro-HD-24",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    285.6
+   ],
+   "price": 599,
+   "ports": {
+    "p10": 2,
+    "p25": 22,
+    "sfp": 4
+   },
+   "power": 40,
+   "fan": true,
+   "look": "sw",
+   "spec": "2x 10G + 22x 2.5G, 4x SFP+",
+   "v": false
+  },
+  {
+   "id": "prohd24poe",
+   "cat": "switch",
+   "name": "Pro HD 24 PoE",
+   "sku": "USW-Pro-HD-24-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 999,
+   "ports": {
+    "p10": 2,
+    "p25": 22,
+    "sfp": 4
+   },
+   "poe": {
+    "ports": 24,
+    "budget": 600
+   },
+   "power": 60,
+   "fan": true,
+   "look": "sw",
+   "spec": "2x 10G + 22x 2.5G PoE++, 600 W",
+   "v": false
+  },
+  {
+   "id": "proxg24poe",
+   "cat": "switch",
+   "name": "Pro XG 24 PoE",
+   "sku": "USW-Pro-XG-24-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 1799,
+   "ports": {
+    "p10": 16,
+    "p25": 8,
+    "s28": 2
+   },
+   "poe": {
+    "ports": 24,
+    "budget": 720
+   },
+   "power": 90,
+   "fan": true,
+   "look": "sw",
+   "spec": "10G and 2.5G PoE, 25G uplinks, 720 W",
+   "v": false
+  },
+  {
+   "id": "usw24poe",
+   "cat": "switch",
+   "name": "Switch 24 PoE",
+   "sku": "USW-24-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    200
+   ],
+   "price": 379,
+   "ports": {
+    "p1": 24,
+    "sfp": 2
+   },
+   "poe": {
+    "ports": 16,
+    "budget": 95
+   },
+   "power": 20,
+   "fan": false,
+   "look": "sw",
+   "spec": "24x 1G (16 PoE), fanless",
+   "v": false
+  },
+  {
+   "id": "agg",
+   "cat": "switch",
+   "name": "Aggregation",
+   "sku": "USW-Aggregation",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    200
+   ],
+   "price": 269,
+   "ports": {
+    "sfp": 8
+   },
+   "power": 20,
+   "fan": false,
+   "look": "agg",
+   "spec": "8x 10G SFP+, fanless",
+   "v": false
+  },
+  {
+   "id": "proxgagg",
+   "cat": "switch",
+   "name": "Pro XG Aggregation",
+   "sku": "USW-Pro-XG-Aggregation",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 2499,
+   "ports": {
+    "s28": 32
+   },
+   "power": 120,
+   "fan": true,
+   "look": "agg",
+   "spec": "32x 25G SFP28, 100G uplinks",
+   "v": false
+  },
+  {
+   "id": "mc",
+   "cat": "switch",
+   "name": "Mission Critical",
+   "sku": "USW-Mission-Critical",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    285.6
+   ],
+   "price": 999,
+   "ports": {
+    "p1": 8
+   },
+   "poe": {
+    "ports": 8,
+    "budget": 120
+   },
+   "power": 150,
+   "fan": true,
+   "look": "sw",
+   "spec": "8x 1G PoE with 368 Wh battery",
+   "v": false
+  },
+  {
+   "id": "unaspro",
+   "cat": "storage",
+   "name": "UNAS Pro",
+   "sku": "UNAS-Pro",
+   "mount": "rack",
+   "u": 2,
+   "dim": [
+    442.4,
+    88,
+    400
+   ],
+   "price": 499,
+   "ports": {
+    "p1": 1,
+    "sfp": 1
+   },
+   "need": "10",
+   "power": 70,
+   "fan": true,
+   "look": "nas",
+   "bays": 7,
+   "spec": "7 bays, 10G SFP+",
+   "v": false
+  },
+  {
+   "id": "unaspro4",
+   "cat": "storage",
+   "name": "UNAS Pro 4",
+   "sku": "UNAS-Pro-4",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 499,
+   "need": "10",
+   "power": 60,
+   "fan": true,
+   "look": "nas",
+   "bays": 4,
+   "spec": "4 bays, 10G",
+   "v": false
+  },
+  {
+   "id": "unaspro8",
+   "cat": "storage",
+   "name": "UNAS Pro 8",
+   "sku": "UNAS-Pro-8",
+   "mount": "rack",
+   "u": 2,
+   "dim": [
+    442.4,
+    88,
+    400
+   ],
+   "price": 799,
+   "need": "10",
+   "power": 90,
+   "fan": true,
+   "look": "nas",
+   "bays": 8,
+   "spec": "8 bays, 10G",
+   "v": false
+  },
+  {
+   "id": "unas4",
+   "cat": "storage",
+   "name": "UNAS 4",
+   "sku": "UNAS-4",
+   "mount": "desk",
+   "dim": [
+    180,
+    190,
+    230
+   ],
+   "price": 379,
+   "need": "2.5",
+   "power": 45,
+   "fan": true,
+   "look": "nasdesk",
+   "bays": 4,
+   "spec": "4 bays, 2.5G, NVMe cache",
+   "v": false
+  },
+  {
+   "id": "unas2",
+   "cat": "storage",
+   "name": "UNAS 2",
+   "sku": "UNAS-2",
+   "mount": "desk",
+   "dim": [
+    110,
+    190,
+    230
+   ],
+   "price": 199,
+   "need": "2.5",
+   "power": 25,
+   "fan": true,
+   "look": "nasdesk",
+   "bays": 2,
+   "spec": "2 bays, 2.5G",
+   "v": false
+  },
+  {
+   "id": "unvr",
+   "cat": "storage",
+   "name": "Network Video Recorder",
+   "sku": "UNVR",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 299,
+   "need": "10",
+   "power": 50,
+   "fan": true,
+   "look": "nas",
+   "bays": 4,
+   "spec": "Protect NVR, 4 bays",
+   "v": false
+  },
+  {
+   "id": "unvrpro",
+   "cat": "storage",
+   "name": "NVR Pro",
+   "sku": "UNVR-Pro",
+   "mount": "rack",
+   "u": 2,
+   "dim": [
+    442.4,
+    88,
+    400
+   ],
+   "price": 499,
+   "need": "10",
+   "power": 80,
+   "fan": true,
+   "look": "nas",
+   "bays": 7,
+   "spec": "Protect NVR, 7 bays",
+   "v": false
+  },
+  {
+   "id": "aikey",
+   "cat": "storage",
+   "name": "AI Key",
+   "sku": "UNVR-AI-Key",
+   "mount": "rack",
+   "u": 1,
+   "kit": true,
+   "dim": [
+    442.4,
+    43.7,
+    200
+   ],
+   "price": 799,
+   "need": "10",
+   "power": 60,
+   "fan": true,
+   "look": "gw",
+   "spec": "Natural-language search for Protect (rack kit added)",
+   "v": false
+  },
+  {
+   "id": "ups2u",
+   "cat": "power",
+   "name": "UPS 2U",
+   "sku": "UPS-2U",
+   "mount": "rack",
+   "u": 2,
+   "dim": [
+    442.4,
+    88,
+    400
+   ],
+   "price": 279,
+   "need": "1",
+   "wh": 216,
+   "outlets": "4 battery + 4 surge",
+   "power": 0,
+   "fan": true,
+   "look": "ups",
+   "spec": "216 Wh, 4 battery outlets",
+   "v": false
+  },
+  {
+   "id": "pdupro",
+   "cat": "power",
+   "name": "SmartPower PDU Pro",
+   "sku": "USP-PDU-Pro",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    200
+   ],
+   "price": 279,
+   "need": "1",
+   "power": 0,
+   "fan": false,
+   "look": "pdu",
+   "spec": "Per-outlet metering and switching",
+   "v": false
+  },
+  {
+   "id": "rps",
+   "cat": "power",
+   "name": "Redundant Power System",
+   "sku": "USP-RPS",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    285.6
+   ],
+   "price": 399,
+   "power": 0,
+   "fan": true,
+   "look": "pdu",
+   "spec": "Backup DC power for UniFi gear",
+   "v": false
+  },
+  {
+   "id": "upstower",
+   "cat": "power",
+   "name": "UPS Tower",
+   "sku": "UPS-Tower",
+   "mount": "floor",
+   "dim": [
+    100,
+    230,
+    300
+   ],
+   "price": 159,
+   "need": "1",
+   "power": 0,
+   "fan": false,
+   "look": "tower",
+   "spec": "Desk UPS, sits beside the rack",
+   "v": false
+  },
+  {
+   "id": "uci",
+   "cat": "internet",
+   "name": "UniFi Cable Internet",
+   "sku": "UCI",
+   "mount": "desk",
+   "dim": [
+    160,
+    32,
+    120
+   ],
+   "price": 279,
+   "power": 15,
+   "fan": false,
+   "look": "modem",
+   "spec": "Multi-gig DOCSIS modem",
+   "v": false
+  },
+  {
+   "id": "u5g",
+   "cat": "internet",
+   "name": "5G Backup",
+   "sku": "U5G",
+   "mount": "end",
+   "price": 99,
+   "need": "1",
+   "poeDraw": 10,
+   "look": "u5g",
+   "spec": "5G RedCap backup WAN, PoE",
+   "v": false
+  },
+  {
+   "id": "u5gmax",
+   "cat": "internet",
+   "name": "5G Max",
+   "sku": "U5G-Max",
+   "mount": "end",
+   "price": 399,
+   "need": "2.5",
+   "poeDraw": 25,
+   "look": "u5g",
+   "spec": "Full 5G backup or primary WAN",
+   "v": false
+  },
+  {
+   "id": "spark",
+   "cat": "compute",
+   "name": "NVIDIA DGX Spark",
+   "sku": "DGX Spark 128GB",
+   "mount": "desk",
+   "dim": [
+    150,
+    50.5,
+    150
+   ],
+   "price": 4699,
+   "need": "10",
+   "power": 240,
+   "fan": true,
+   "look": "spark",
+   "spec": "GB10, 128 GB unified, 10G + 2x QSFP",
+   "third": true,
+   "v": true
+  },
+  {
+   "id": "studiomax",
+   "cat": "compute",
+   "name": "Mac Studio (M5 Max)",
+   "sku": "Mac Studio M5 Max",
+   "mount": "desk",
+   "dim": [
+    197,
+    95,
+    197
+   ],
+   "price": 2499,
+   "need": "10",
+   "power": 300,
+   "fan": true,
+   "look": "studio",
+   "spec": "Starts at 36 GB, 10G Ethernet",
+   "third": true,
+   "v": false
+  },
+  {
+   "id": "studioultra",
+   "cat": "compute",
+   "name": "Mac Studio (M5 Ultra)",
+   "sku": "Mac Studio M5 Ultra",
+   "mount": "desk",
+   "dim": [
+    197,
+    95,
+    197
+   ],
+   "price": 5499,
+   "need": "10",
+   "power": 480,
+   "fan": true,
+   "look": "studio",
+   "spec": "Starts at 96 GB, 10G Ethernet",
+   "third": true,
+   "v": false
+  },
+  {
+   "id": "studio512",
+   "cat": "compute",
+   "name": "Mac Studio (M5 Ultra, 512 GB)",
+   "sku": "Mac Studio M5 Ultra 512GB",
+   "mount": "desk",
+   "dim": [
+    197,
+    95,
+    197
+   ],
+   "price": 22299,
+   "need": "10",
+   "power": 480,
+   "fan": true,
+   "look": "studio",
+   "spec": "512 GB unified memory, 10G Ethernet",
+   "third": true,
+   "v": false
+  },
+  {
+   "id": "u7proxgs",
+   "cat": "wifi",
+   "name": "U7 Pro XGS",
+   "sku": "U7-Pro-XGS",
+   "mount": "end",
+   "price": 299,
+   "need": "10",
+   "poeDraw": 32,
+   "look": "ap",
+   "spec": "WiFi 7, 8 streams, 10G",
+   "v": false
+  },
+  {
+   "id": "e7",
+   "cat": "wifi",
+   "name": "E7",
+   "sku": "E7",
+   "mount": "end",
+   "price": 499,
+   "need": "10",
+   "poeDraw": 45,
+   "look": "ap",
+   "spec": "WiFi 7 enterprise, 10 streams, 10G",
+   "v": false
+  },
+  {
+   "id": "u7promax",
+   "cat": "wifi",
+   "name": "U7 Pro Max",
+   "sku": "U7-Pro-Max",
+   "mount": "end",
+   "price": 279,
+   "need": "2.5",
+   "poeDraw": 25,
+   "look": "ap",
+   "spec": "WiFi 7, 8 streams, 2.5G",
+   "v": false
+  },
+  {
+   "id": "u7proxg",
+   "cat": "wifi",
+   "name": "U7 Pro XG",
+   "sku": "U7-Pro-XG",
+   "mount": "end",
+   "price": 199,
+   "need": "10",
+   "poeDraw": 22,
+   "look": "ap",
+   "spec": "WiFi 7, 6 streams, 10G",
+   "v": false
+  },
+  {
+   "id": "u7pro",
+   "cat": "wifi",
+   "name": "U7 Pro",
+   "sku": "U7-Pro",
+   "mount": "end",
+   "price": 189,
+   "need": "2.5",
+   "poeDraw": 21,
+   "look": "ap",
+   "spec": "WiFi 7, 6 streams, 2.5G",
+   "v": false
+  },
+  {
+   "id": "u7lite",
+   "cat": "wifi",
+   "name": "U7 Lite",
+   "sku": "U7-Lite",
+   "mount": "end",
+   "price": 99,
+   "need": "2.5",
+   "poeDraw": 13,
+   "look": "ap",
+   "spec": "WiFi 7, 2.5G",
+   "v": false
+  },
+  {
+   "id": "u7prowall",
+   "cat": "wifi",
+   "name": "U7 Pro Wall",
+   "sku": "U7-Pro-Wall",
+   "mount": "end",
+   "price": 199,
+   "need": "2.5",
+   "poeDraw": 22,
+   "look": "apwall",
+   "spec": "WiFi 7 wall mount, 2.5G",
+   "v": false
+  },
+  {
+   "id": "u7proxgwall",
+   "cat": "wifi",
+   "name": "U7 Pro XG Wall",
+   "sku": "U7-Pro-XG-Wall",
+   "mount": "end",
+   "price": 279,
+   "need": "10",
+   "poeDraw": 30,
+   "look": "apwall",
+   "spec": "WiFi 7 wall mount, 10G",
+   "v": false
+  },
+  {
+   "id": "u7inwall",
+   "cat": "wifi",
+   "name": "U7 In-Wall",
+   "sku": "U7-IW",
+   "mount": "end",
+   "price": 149,
+   "need": "2.5",
+   "poeDraw": 22,
+   "look": "apwall",
+   "spec": "WiFi 7 in-wall with PoE passthrough",
+   "v": false
+  },
+  {
+   "id": "u7mesh",
+   "cat": "wifi",
+   "name": "U7 Mesh",
+   "sku": "U7-Mesh",
+   "mount": "end",
+   "price": 199,
+   "need": "2.5",
+   "poeDraw": 18,
+   "look": "apmesh",
+   "spec": "WiFi 7 indoor/outdoor mesh",
+   "v": false
+  },
+  {
+   "id": "u7prooutdoor",
+   "cat": "wifi",
+   "name": "U7 Pro Outdoor",
+   "sku": "U7-Pro-Outdoor",
+   "mount": "end",
+   "price": 279,
+   "need": "2.5",
+   "poeDraw": 25,
+   "look": "apmesh",
+   "spec": "IP67, 6 GHz with AFC",
+   "v": false
+  },
+  {
+   "id": "ux7",
+   "cat": "wifi",
+   "name": "Express 7",
+   "sku": "UX7",
+   "mount": "end",
+   "price": 199,
+   "need": "10",
+   "poeDraw": 0,
+   "look": "express",
+   "spec": "WiFi 7 mesh node, 10G, wall power",
+   "v": false
+  },
+  {
+   "id": "g6bullet",
+   "cat": "camera",
+   "name": "G6 Bullet",
+   "sku": "UVC-G6-Bullet",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 9,
+   "look": "bullet",
+   "spec": "4K, AI detection",
+   "v": false
+  },
+  {
+   "id": "g6turret",
+   "cat": "camera",
+   "name": "G6 Turret",
+   "sku": "UVC-G6-Turret",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 9,
+   "look": "turret",
+   "spec": "4K turret",
+   "v": false
+  },
+  {
+   "id": "g6dome",
+   "cat": "camera",
+   "name": "G6 Dome",
+   "sku": "UVC-G6-Dome",
+   "mount": "end",
+   "price": 279,
+   "need": "1",
+   "poeDraw": 10,
+   "look": "dome",
+   "spec": "4K vandal-resistant dome",
+   "v": false
+  },
+  {
+   "id": "g6probullet",
+   "cat": "camera",
+   "name": "G6 Pro Bullet",
+   "sku": "UVC-G6-Pro-Bullet",
+   "mount": "end",
+   "price": 479,
+   "need": "1",
+   "poeDraw": 13,
+   "look": "bullet",
+   "spec": "4K, optical zoom",
+   "v": false
+  },
+  {
+   "id": "g6prodome",
+   "cat": "camera",
+   "name": "G6 Pro Dome",
+   "sku": "UVC-G6-Pro-Dome",
+   "mount": "end",
+   "price": 499,
+   "need": "1",
+   "poeDraw": 13,
+   "look": "dome",
+   "spec": "4K, optical zoom",
+   "v": false
+  },
+  {
+   "id": "g6ptz",
+   "cat": "camera",
+   "name": "G6 PTZ",
+   "sku": "UVC-G6-PTZ",
+   "mount": "end",
+   "price": 399,
+   "need": "1",
+   "poeDraw": 25,
+   "look": "ptz",
+   "spec": "Pan, tilt, zoom",
+   "v": false
+  },
+  {
+   "id": "g6instant",
+   "cat": "camera",
+   "name": "G6 Instant",
+   "sku": "UVC-G6-Ins",
+   "mount": "end",
+   "price": 179,
+   "need": "wifi",
+   "poeDraw": 0,
+   "look": "instant",
+   "spec": "WiFi camera, no cable",
+   "v": false
+  },
+  {
+   "id": "g6entry",
+   "cat": "camera",
+   "name": "G6 Entry",
+   "sku": "UVC-G6-Entry",
+   "mount": "end",
+   "price": 249,
+   "need": "1",
+   "poeDraw": 8,
+   "look": "doorbell",
+   "spec": "Door entry camera",
+   "v": false
+  },
+  {
+   "id": "doorbelllite",
+   "cat": "camera",
+   "name": "Doorbell Lite",
+   "sku": "UVC-G4-Doorbell-Lite",
+   "mount": "end",
+   "price": 99,
+   "need": "1",
+   "poeDraw": 5,
+   "look": "doorbell",
+   "spec": "PoE doorbell",
+   "v": false
+  },
+  {
+   "id": "aipro",
+   "cat": "camera",
+   "name": "AI Pro",
+   "sku": "UVC-AI-Pro",
+   "mount": "end",
+   "price": 499,
+   "need": "1",
+   "poeDraw": 20,
+   "look": "bullet",
+   "spec": "4K with on-camera AI",
+   "v": false
+  },
+  {
+   "id": "hubdoor",
+   "cat": "access",
+   "name": "Access Hub Door",
+   "sku": "UA-Hub-Door",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 20,
+   "look": "hub",
+   "spec": "One door, powers its reader and lock",
+   "v": false
+  },
+  {
+   "id": "g3reader",
+   "cat": "access",
+   "name": "G3 Reader",
+   "sku": "UA-G3",
+   "mount": "end",
+   "price": 159,
+   "need": "1",
+   "poeDraw": 4,
+   "look": "reader",
+   "spec": "NFC and mobile unlock",
+   "v": false
+  },
+  {
+   "id": "viewport",
+   "cat": "camera",
+   "name": "Viewport",
+   "sku": "UFP-Viewport",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 7,
+   "look": "hub",
+   "spec": "Camera feeds on any HDMI screen",
+   "v": false
+  },
+  {
+   "id": "aiport",
+   "cat": "camera",
+   "name": "AI Port",
+   "sku": "UP-AI-Port",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 12,
+   "look": "hub",
+   "spec": "Adds AI detection to any camera",
+   "v": false
+  },
+  {
+   "id": "efcore",
+   "cat": "gateway",
+   "name": "Enterprise Fortress Core",
+   "sku": "EF-Core",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 3499,
+   "ports": {
+    "p10": 2,
+    "s28": 8
+   },
+   "power": 200,
+   "fan": true,
+   "look": "gw",
+   "spec": "100 Gbps routing, 79 Gbps IDS/IPS",
+   "v": false
+  },
+  {
+   "id": "efg",
+   "cat": "gateway",
+   "name": "Enterprise Fortress Gateway",
+   "sku": "EFG",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 1999,
+   "ports": {
+    "p10": 2,
+    "s28": 2
+   },
+   "power": 120,
+   "fan": true,
+   "look": "gw",
+   "spec": "25G, 12.5 Gbps IPS",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "udmb",
+   "cat": "gateway",
+   "name": "Dream Machine Beast",
+   "sku": "UDM-Beast",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 1499,
+   "ports": {
+    "p10": 8,
+    "s28": 2
+   },
+   "power": 150,
+   "fan": true,
+   "look": "gw",
+   "spec": "25 Gbps IPS, 7,500+ clients",
+   "v": false
+  },
+  {
+   "id": "uxgent",
+   "cat": "gateway",
+   "name": "Gateway Enterprise",
+   "sku": "UXG-Enterprise",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 1999,
+   "ports": {
+    "p10": 2,
+    "s28": 2
+   },
+   "power": 120,
+   "fan": true,
+   "look": "gw",
+   "spec": "Gateway only, apps hosted elsewhere",
+   "v": false
+  },
+  {
+   "id": "uxgf",
+   "cat": "gateway",
+   "name": "Gateway Fiber",
+   "sku": "UXG-Fiber",
+   "mount": "desk",
+   "dim": [
+    212.8,
+    30,
+    127.6
+   ],
+   "price": 279,
+   "ports": {
+    "p25": 4,
+    "sfp": 1
+   },
+   "power": 25,
+   "fan": false,
+   "look": "gwsm",
+   "spec": "Gateway only, 10G",
+   "v": false
+  },
+  {
+   "id": "uxgmax",
+   "cat": "gateway",
+   "name": "Gateway Max",
+   "sku": "UXG-Max",
+   "mount": "desk",
+   "dim": [
+    212.8,
+    30,
+    127.6
+   ],
+   "price": 199,
+   "ports": {
+    "p25": 4
+   },
+   "power": 15,
+   "fan": false,
+   "look": "gwsm",
+   "spec": "Gateway only, 2.5G",
+   "v": false
+  },
+  {
+   "id": "uxglite",
+   "cat": "gateway",
+   "name": "Gateway Lite",
+   "sku": "UXG-Lite",
+   "mount": "desk",
+   "dim": [
+    100,
+    30,
+    100
+   ],
+   "price": 69,
+   "ports": {
+    "p1": 1
+   },
+   "power": 8,
+   "fan": false,
+   "look": "gwsm",
+   "spec": "Gateway only, 1G",
+   "v": false
+  },
+  {
+   "id": "uxgpro",
+   "cat": "gateway",
+   "name": "Gateway Pro",
+   "sku": "UXG-Pro",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    285.6
+   ],
+   "price": 499,
+   "ports": {
+    "p1": 2,
+    "sfp": 1
+   },
+   "power": 40,
+   "fan": true,
+   "look": "gw",
+   "spec": "Gateway only, 10G SFP+",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "ucgmaxns",
+   "cat": "gateway",
+   "name": "Cloud Gateway Max (no storage)",
+   "sku": "UCG-Max-NS",
+   "mount": "desk",
+   "dim": [
+    212.8,
+    30,
+    127.6
+   ],
+   "price": 199,
+   "ports": {
+    "p25": 4
+   },
+   "power": 20,
+   "fan": false,
+   "look": "gwsm",
+   "spec": "UCG-Max without NVR storage",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "udr7",
+   "cat": "gateway",
+   "name": "Dream Router 7",
+   "sku": "UDR7",
+   "mount": "desk",
+   "dim": [
+    110,
+    185,
+    110
+   ],
+   "price": 279,
+   "ports": {
+    "p25": 3,
+    "sfp": 1
+   },
+   "poe": {
+    "ports": 2,
+    "budget": 30
+   },
+   "power": 25,
+   "fan": false,
+   "look": "nasdesk",
+   "spec": "Gateway with WiFi 7 and PoE",
+   "v": false
+  },
+  {
+   "id": "udr5gmax",
+   "cat": "gateway",
+   "name": "Dream Router 5G Max",
+   "sku": "UDR-5G-Max",
+   "mount": "desk",
+   "dim": [
+    110,
+    185,
+    110
+   ],
+   "price": 499,
+   "ports": {
+    "p25": 3,
+    "sfp": 1
+   },
+   "power": 30,
+   "fan": false,
+   "look": "nasdesk",
+   "spec": "5G gateway with WiFi 7",
+   "v": false
+  },
+  {
+   "id": "ckent",
+   "cat": "gateway",
+   "name": "Cloud Key Enterprise",
+   "sku": "CK-Enterprise",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 4999,
+   "ports": {
+    "p10": 1,
+    "sfp": 1
+   },
+   "need": "10",
+   "power": 150,
+   "fan": true,
+   "look": "gw",
+   "spec": "Console for very large sites",
+   "v": false
+  },
+  {
+   "id": "uckg2",
+   "cat": "gateway",
+   "name": "Cloud Key Gen2 Plus",
+   "sku": "UCK-G2-SSD",
+   "mount": "desk",
+   "dim": [
+    130,
+    30,
+    130
+   ],
+   "price": 249,
+   "ports": {},
+   "need": "1",
+   "poeDraw": 8,
+   "power": 10,
+   "fan": false,
+   "look": "gwsm",
+   "spec": "Small console, PoE powered",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "ecsagg",
+   "cat": "switch",
+   "name": "ECS Aggregation",
+   "sku": "ECS-Aggregation",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 3999,
+   "ports": {
+    "s28": 32
+   },
+   "power": 150,
+   "fan": true,
+   "look": "agg",
+   "spec": "100G and 25G aggregation",
+   "v": false
+  },
+  {
+   "id": "ecs24poe",
+   "cat": "switch",
+   "name": "ECS 24 PoE",
+   "sku": "ECS-24-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 1999,
+   "ports": {
+    "p10": 8,
+    "p25": 16,
+    "s28": 2
+   },
+   "poe": {
+    "ports": 24,
+    "budget": 720
+   },
+   "power": 90,
+   "fan": true,
+   "look": "sw",
+   "spec": "Enterprise campus, PoE+++, stacking",
+   "v": false
+  },
+  {
+   "id": "ecs48poe",
+   "cat": "switch",
+   "name": "ECS 48 PoE",
+   "sku": "ECS-48-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 3999,
+   "ports": {
+    "p10": 16,
+    "p25": 32,
+    "s28": 4
+   },
+   "poe": {
+    "ports": 48,
+    "budget": 1000
+   },
+   "power": 150,
+   "fan": true,
+   "look": "sw",
+   "spec": "Enterprise campus, 48 PoE+++",
+   "v": false
+  },
+  {
+   "id": "ecscore",
+   "cat": "switch",
+   "name": "ECS Core",
+   "sku": "ECS-Core",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 4999,
+   "ports": {
+    "s28": 32
+   },
+   "power": 200,
+   "fan": true,
+   "look": "agg",
+   "spec": "100G core switch",
+   "v": false
+  },
+  {
+   "id": "eavxg24",
+   "cat": "switch",
+   "name": "EAV XG 24 PoE",
+   "sku": "EAV-XG-24-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 3999,
+   "ports": {
+    "p10": 24,
+    "s28": 2
+   },
+   "poe": {
+    "ports": 24,
+    "budget": 720
+   },
+   "power": 100,
+   "fan": true,
+   "look": "sw",
+   "spec": "AV-over-IP switch, ST 2110, PTP",
+   "v": false
+  },
+  {
+   "id": "eavfiber",
+   "cat": "switch",
+   "name": "EAV Fiber",
+   "sku": "EAV-Fiber",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 2999,
+   "ports": {
+    "s28": 24
+   },
+   "power": 90,
+   "fan": true,
+   "look": "agg",
+   "spec": "AV-over-IP fiber switch",
+   "v": false
+  },
+  {
+   "id": "promax16",
+   "cat": "switch",
+   "name": "Pro Max 16",
+   "sku": "USW-Pro-Max-16",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    200
+   ],
+   "price": 279,
+   "ports": {
+    "p25": 4,
+    "p1": 12,
+    "sfp": 2
+   },
+   "power": 20,
+   "fan": false,
+   "look": "sw",
+   "spec": "4x 2.5G + 12x 1G (rack kit added)",
+   "v": false,
+   "kit": true
+  },
+  {
+   "id": "promax48",
+   "cat": "switch",
+   "name": "Pro Max 48",
+   "sku": "USW-Pro-Max-48",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 649,
+   "ports": {
+    "p25": 16,
+    "p1": 32,
+    "sfp": 4
+   },
+   "power": 40,
+   "fan": true,
+   "look": "sw",
+   "spec": "16x 2.5G + 32x 1G",
+   "v": false
+  },
+  {
+   "id": "proxg24",
+   "cat": "switch",
+   "name": "Pro XG 24",
+   "sku": "USW-Pro-XG-24",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 1099,
+   "ports": {
+    "p10": 16,
+    "p25": 8,
+    "s28": 2
+   },
+   "power": 60,
+   "fan": true,
+   "look": "sw",
+   "spec": "10G and 2.5G, 25G uplinks",
+   "v": false
+  },
+  {
+   "id": "proxg48",
+   "cat": "switch",
+   "name": "Pro XG 48",
+   "sku": "USW-Pro-XG-48",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 1999,
+   "ports": {
+    "p10": 32,
+    "p25": 16,
+    "s28": 4
+   },
+   "power": 90,
+   "fan": true,
+   "look": "sw",
+   "spec": "48 ports of 10G and 2.5G",
+   "v": false
+  },
+  {
+   "id": "proxg48poe",
+   "cat": "switch",
+   "name": "Pro XG 48 PoE",
+   "sku": "USW-Pro-XG-48-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 2499,
+   "ports": {
+    "p10": 32,
+    "p25": 16,
+    "s28": 4
+   },
+   "poe": {
+    "ports": 48,
+    "budget": 1200
+   },
+   "power": 150,
+   "fan": true,
+   "look": "sw",
+   "spec": "48 PoE ports of 10G and 2.5G",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "proxg10poe",
+   "cat": "switch",
+   "name": "Pro XG 10 PoE",
+   "sku": "USW-Pro-XG-10-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    250
+   ],
+   "price": 699,
+   "ports": {
+    "p10": 10,
+    "sfp": 2
+   },
+   "poe": {
+    "ports": 10,
+    "budget": 400
+   },
+   "power": 80,
+   "fan": true,
+   "look": "sw",
+   "spec": "10x 10G PoE",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "pro24poe",
+   "cat": "switch",
+   "name": "Pro 24 PoE",
+   "sku": "USW-Pro-24-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 699,
+   "ports": {
+    "p1": 24,
+    "sfp": 2
+   },
+   "poe": {
+    "ports": 24,
+    "budget": 400
+   },
+   "power": 50,
+   "fan": true,
+   "look": "sw",
+   "spec": "24x 1G PoE, Layer 3",
+   "v": false
+  },
+  {
+   "id": "pro48poe",
+   "cat": "switch",
+   "name": "Pro 48 PoE",
+   "sku": "USW-Pro-48-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 1099,
+   "ports": {
+    "p1": 48,
+    "sfp": 4
+   },
+   "poe": {
+    "ports": 48,
+    "budget": 600
+   },
+   "power": 70,
+   "fan": true,
+   "look": "sw",
+   "spec": "48x 1G PoE, Layer 3",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "proagg",
+   "cat": "switch",
+   "name": "Pro Aggregation",
+   "sku": "USW-Pro-Aggregation",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 899,
+   "ports": {
+    "sfp": 28,
+    "s28": 4
+   },
+   "power": 70,
+   "fan": true,
+   "look": "agg",
+   "spec": "28x 10G SFP+, 4x 25G",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "usw16poe",
+   "cat": "switch",
+   "name": "Switch 16 PoE",
+   "sku": "USW-16-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    200
+   ],
+   "price": 299,
+   "ports": {
+    "p1": 16,
+    "sfp": 2
+   },
+   "poe": {
+    "ports": 8,
+    "budget": 42
+   },
+   "power": 15,
+   "fan": false,
+   "look": "sw",
+   "spec": "16x 1G (8 PoE), fanless",
+   "v": false
+  },
+  {
+   "id": "usw48poe",
+   "cat": "switch",
+   "name": "Switch 48 PoE",
+   "sku": "USW-48-PoE",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    285.6
+   ],
+   "price": 589,
+   "ports": {
+    "p1": 48,
+    "sfp": 4
+   },
+   "poe": {
+    "ports": 32,
+    "budget": 195
+   },
+   "power": 40,
+   "fan": true,
+   "look": "sw",
+   "spec": "48x 1G (32 PoE)",
+   "v": false
+  },
+  {
+   "id": "usw48",
+   "cat": "switch",
+   "name": "Switch 48",
+   "sku": "USW-48",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    285.6
+   ],
+   "price": 399,
+   "ports": {
+    "p1": 48,
+    "sfp": 4
+   },
+   "power": 30,
+   "fan": false,
+   "look": "sw",
+   "spec": "48x 1G, fanless",
+   "v": false
+  },
+  {
+   "id": "usw24",
+   "cat": "switch",
+   "name": "Switch 24",
+   "sku": "USW-24",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    200
+   ],
+   "price": 225,
+   "ports": {
+    "p1": 24,
+    "sfp": 2
+   },
+   "power": 20,
+   "fan": false,
+   "look": "sw",
+   "spec": "24x 1G, fanless",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "uswwan",
+   "cat": "switch",
+   "name": "WAN Switch",
+   "sku": "USW-WAN",
+   "mount": "desk",
+   "dim": [
+    160,
+    30,
+    100
+   ],
+   "price": 249,
+   "ports": {
+    "sfp": 4
+   },
+   "power": 10,
+   "fan": false,
+   "look": "swsm",
+   "spec": "For Shadow Mode gateway pairs",
+   "v": false
+  },
+  {
+   "id": "uswwanrj",
+   "cat": "switch",
+   "name": "WAN Switch RJ45",
+   "sku": "USW-WAN-RJ45",
+   "mount": "desk",
+   "dim": [
+    160,
+    30,
+    100
+   ],
+   "price": 249,
+   "ports": {
+    "p25": 4
+   },
+   "power": 10,
+   "fan": false,
+   "look": "swsm",
+   "spec": "For Shadow Mode gateway pairs",
+   "v": false
+  },
+  {
+   "id": "flex25",
+   "cat": "switch",
+   "name": "Flex 2.5G",
+   "sku": "USW-Flex-2.5G-8",
+   "mount": "desk",
+   "dim": [
+    205,
+    43,
+    135
+   ],
+   "price": 159,
+   "ports": {
+    "p25": 8,
+    "p10": 1
+   },
+   "power": 15,
+   "fan": false,
+   "look": "sw",
+   "spec": "8x 2.5G, 10G uplink",
+   "v": false
+  },
+  {
+   "id": "flexmini",
+   "cat": "switch",
+   "name": "Flex Mini",
+   "sku": "USW-Flex-Mini",
+   "mount": "desk",
+   "dim": [
+    107,
+    21,
+    70
+   ],
+   "price": 29,
+   "ports": {
+    "p1": 5
+   },
+   "power": 3,
+   "fan": false,
+   "look": "swsm",
+   "spec": "5x 1G, palm-sized",
+   "v": false
+  },
+  {
+   "id": "flex",
+   "cat": "switch",
+   "name": "Flex",
+   "sku": "USW-Flex",
+   "mount": "desk",
+   "dim": [
+    140,
+    30,
+    110
+   ],
+   "price": 99,
+   "ports": {
+    "p1": 5
+   },
+   "poe": {
+    "ports": 4,
+    "budget": 46
+   },
+   "power": 8,
+   "fan": false,
+   "look": "swsm",
+   "spec": "5x 1G, outdoor-capable, PoE out",
+   "v": false
+  },
+  {
+   "id": "ent8poe",
+   "cat": "switch",
+   "name": "Enterprise 8 PoE",
+   "sku": "USW-Enterprise-8-PoE",
+   "mount": "desk",
+   "dim": [
+    200,
+    43,
+    180
+   ],
+   "price": 479,
+   "ports": {
+    "p25": 8,
+    "sfp": 2
+   },
+   "poe": {
+    "ports": 8,
+    "budget": 120
+   },
+   "power": 40,
+   "fan": true,
+   "look": "sw",
+   "spec": "8x 2.5G PoE+ (\"Vintage\")",
+   "v": false
+  },
+  {
+   "id": "pro8poe",
+   "cat": "switch",
+   "name": "Pro 8 PoE",
+   "sku": "USW-Pro-8-PoE",
+   "mount": "desk",
+   "dim": [
+    200,
+    43,
+    180
+   ],
+   "price": 349,
+   "ports": {
+    "p1": 8,
+    "sfp": 2
+   },
+   "poe": {
+    "ports": 8,
+    "budget": 120
+   },
+   "power": 25,
+   "fan": false,
+   "look": "sw",
+   "spec": "8x 1G PoE, Layer 3",
+   "v": false
+  },
+  {
+   "id": "lite8poe",
+   "cat": "switch",
+   "name": "Lite 8 PoE",
+   "sku": "USW-Lite-8-PoE",
+   "mount": "desk",
+   "dim": [
+    200,
+    30,
+    100
+   ],
+   "price": 109,
+   "ports": {
+    "p1": 8
+   },
+   "poe": {
+    "ports": 4,
+    "budget": 52
+   },
+   "power": 8,
+   "fan": false,
+   "look": "swsm",
+   "spec": "8x 1G (4 PoE), fanless",
+   "v": false
+  },
+  {
+   "id": "lite16poe",
+   "cat": "switch",
+   "name": "Lite 16 PoE",
+   "sku": "USW-Lite-16-PoE",
+   "mount": "desk",
+   "dim": [
+    192,
+    43,
+    185
+   ],
+   "price": 199,
+   "ports": {
+    "p1": 16
+   },
+   "poe": {
+    "ports": 8,
+    "budget": 45
+   },
+   "power": 12,
+   "fan": false,
+   "look": "sw",
+   "spec": "16x 1G (8 PoE), fanless",
+   "v": false
+  },
+  {
+   "id": "ultra",
+   "cat": "switch",
+   "name": "Ultra",
+   "sku": "USW-Ultra",
+   "mount": "desk",
+   "dim": [
+    120,
+    30,
+    90
+   ],
+   "price": 129,
+   "ports": {
+    "p1": 8
+   },
+   "poe": {
+    "ports": 7,
+    "budget": 42
+   },
+   "need": "1",
+   "poeDraw": 8,
+   "power": 5,
+   "fan": false,
+   "look": "swsm",
+   "spec": "PoE-powered, 7 PoE out",
+   "v": false
+  },
+  {
+   "id": "ultra60",
+   "cat": "switch",
+   "name": "Ultra 60W",
+   "sku": "USW-Ultra-60W",
+   "mount": "desk",
+   "dim": [
+    120,
+    30,
+    90
+   ],
+   "price": 149,
+   "ports": {
+    "p1": 8
+   },
+   "poe": {
+    "ports": 7,
+    "budget": 60
+   },
+   "power": 5,
+   "fan": false,
+   "look": "swsm",
+   "spec": "7 PoE out, 60 W adapter",
+   "v": false
+  },
+  {
+   "id": "ultra210",
+   "cat": "switch",
+   "name": "Ultra 210W",
+   "sku": "USW-Ultra-210W",
+   "mount": "desk",
+   "dim": [
+    120,
+    30,
+    90
+   ],
+   "price": 199,
+   "ports": {
+    "p1": 8
+   },
+   "poe": {
+    "ports": 7,
+    "budget": 210
+   },
+   "power": 5,
+   "fan": false,
+   "look": "swsm",
+   "spec": "7 PoE out, 210 W adapter",
+   "v": false
+  },
+  {
+   "id": "lrsw8poe",
+   "cat": "switch",
+   "name": "Long-Range Switch 8 PoE",
+   "sku": "USW-LR-8-PoE",
+   "mount": "desk",
+   "dim": [
+    200,
+    43,
+    180
+   ],
+   "price": 249,
+   "ports": {
+    "p1": 8
+   },
+   "poe": {
+    "ports": 8,
+    "budget": 120
+   },
+   "power": 20,
+   "fan": false,
+   "look": "sw",
+   "spec": "Runs up to 800 m with Long-Range endpoints",
+   "v": false
+  },
+  {
+   "id": "enas",
+   "cat": "storage",
+   "name": "Enterprise NAS",
+   "sku": "ENAS",
+   "mount": "rack",
+   "u": 3,
+   "dim": [
+    442.4,
+    132.6,
+    600
+   ],
+   "price": 3999,
+   "ports": {},
+   "need": "25",
+   "power": 250,
+   "fan": true,
+   "look": "nas",
+   "spec": "16 bays, 25G",
+   "v": false
+  },
+  {
+   "id": "envrcore",
+   "cat": "storage",
+   "name": "ENVR Core",
+   "sku": "ENVR-Core",
+   "mount": "rack",
+   "u": 3,
+   "dim": [
+    442.4,
+    132.6,
+    600
+   ],
+   "price": 4999,
+   "ports": {},
+   "need": "25",
+   "power": 300,
+   "fan": true,
+   "look": "nas",
+   "spec": "Enterprise NVR, 16 bays",
+   "v": false
+  },
+  {
+   "id": "envr",
+   "cat": "storage",
+   "name": "Enterprise NVR",
+   "sku": "ENVR",
+   "mount": "rack",
+   "u": 3,
+   "dim": [
+    442.4,
+    132.6,
+    600
+   ],
+   "price": 1999,
+   "ports": {},
+   "need": "10",
+   "power": 250,
+   "fan": true,
+   "look": "nas",
+   "spec": "Enterprise NVR, 16 bays",
+   "v": false
+  },
+  {
+   "id": "unvrg2",
+   "cat": "storage",
+   "name": "NVR G2",
+   "sku": "UNVR-G2",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    400
+   ],
+   "price": 699,
+   "ports": {},
+   "need": "10",
+   "power": 60,
+   "fan": true,
+   "look": "nas",
+   "spec": "Protect NVR, 4 bays",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "unvrg2pro",
+   "cat": "storage",
+   "name": "NVR G2 Pro",
+   "sku": "UNVR-G2-Pro",
+   "mount": "rack",
+   "u": 2,
+   "dim": [
+    442.4,
+    88.2,
+    400
+   ],
+   "price": 999,
+   "ports": {},
+   "need": "10",
+   "power": 90,
+   "fan": true,
+   "look": "nas",
+   "spec": "Protect NVR, 7 bays",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "unvrinstant",
+   "cat": "storage",
+   "name": "NVR Instant",
+   "sku": "UNVR-Instant",
+   "mount": "desk",
+   "dim": [
+    200,
+    43,
+    180
+   ],
+   "price": 199,
+   "ports": {
+    "p1": 6
+   },
+   "poe": {
+    "ports": 6,
+    "budget": 60
+   },
+   "need": "1",
+   "power": 20,
+   "fan": false,
+   "look": "sw",
+   "spec": "1 bay plus a 6-port PoE switch",
+   "v": false
+  },
+  {
+   "id": "ups2upro",
+   "cat": "power",
+   "name": "UPS 2U Pro",
+   "sku": "UPS-2U-Pro",
+   "mount": "rack",
+   "u": 2,
+   "dim": [
+    442.4,
+    88.2,
+    450
+   ],
+   "price": 679,
+   "ports": {},
+   "need": "1",
+   "power": 0,
+   "fan": true,
+   "look": "ups",
+   "spec": "Bigger battery, more outlets",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "pduhd",
+   "cat": "power",
+   "name": "SmartPower PDU Hi-Density",
+   "sku": "USP-PDU-HD",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    200
+   ],
+   "price": 999,
+   "ports": {},
+   "need": "1",
+   "power": 0,
+   "fan": false,
+   "look": "pdu",
+   "spec": "Many outlets, per-outlet control",
+   "v": false
+  },
+  {
+   "id": "u5gmaxout",
+   "cat": "internet",
+   "name": "5G Max Outdoor",
+   "sku": "U5G-Max-Outdoor",
+   "mount": "end",
+   "price": 399,
+   "need": "2.5",
+   "poeDraw": 25,
+   "power": 0,
+   "fan": false,
+   "look": "u5g",
+   "spec": "Outdoor 5G, directional antenna",
+   "v": false
+  },
+  {
+   "id": "ltebackup",
+   "cat": "internet",
+   "name": "LTE Backup Pro",
+   "sku": "U-LTE-Backup-Pro",
+   "mount": "end",
+   "price": 279,
+   "need": "1",
+   "poeDraw": 8,
+   "power": 0,
+   "fan": false,
+   "look": "u5g",
+   "spec": "AT&T LTE failover",
+   "v": false
+  },
+  {
+   "id": "umr",
+   "cat": "internet",
+   "name": "Mobile Router",
+   "sku": "UMR",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "power": 0,
+   "fan": false,
+   "look": "u5g",
+   "spec": "LTE router, wall power",
+   "v": false
+  },
+  {
+   "id": "u7lr",
+   "cat": "wifi",
+   "name": "U7 Long-Range",
+   "sku": "U7-LR",
+   "mount": "end",
+   "price": 159,
+   "need": "2.5",
+   "poeDraw": 16,
+   "power": 0,
+   "fan": false,
+   "look": "ap",
+   "spec": "WiFi 7, long range",
+   "v": false
+  },
+  {
+   "id": "u6ent",
+   "cat": "wifi",
+   "name": "U6 Enterprise",
+   "sku": "U6-Enterprise",
+   "mount": "end",
+   "price": 279,
+   "need": "2.5",
+   "poeDraw": 25,
+   "power": 0,
+   "fan": false,
+   "look": "ap",
+   "spec": "WiFi 6E, 2.5G",
+   "v": false
+  },
+  {
+   "id": "u6pro",
+   "cat": "wifi",
+   "name": "U6 Pro",
+   "sku": "U6-Pro",
+   "mount": "end",
+   "price": 159,
+   "need": "1",
+   "poeDraw": 13,
+   "power": 0,
+   "fan": false,
+   "look": "ap",
+   "spec": "WiFi 6",
+   "v": false
+  },
+  {
+   "id": "u6plus",
+   "cat": "wifi",
+   "name": "U6+",
+   "sku": "U6+",
+   "mount": "end",
+   "price": 129,
+   "need": "1",
+   "poeDraw": 9,
+   "power": 0,
+   "fan": false,
+   "look": "ap",
+   "spec": "WiFi 6, compact",
+   "v": false
+  },
+  {
+   "id": "acpro",
+   "cat": "wifi",
+   "name": "AC Pro",
+   "sku": "UAP-AC-Pro",
+   "mount": "end",
+   "price": 149,
+   "need": "1",
+   "poeDraw": 9,
+   "power": 0,
+   "fan": false,
+   "look": "ap",
+   "spec": "WiFi 5",
+   "v": false
+  },
+  {
+   "id": "u6entiw",
+   "cat": "wifi",
+   "name": "U6 Enterprise In-Wall",
+   "sku": "U6-Enterprise-IW",
+   "mount": "end",
+   "price": 299,
+   "need": "2.5",
+   "poeDraw": 30,
+   "power": 0,
+   "fan": false,
+   "look": "apwall",
+   "spec": "WiFi 6E in-wall with PoE passthrough",
+   "v": false
+  },
+  {
+   "id": "u6iw",
+   "cat": "wifi",
+   "name": "U6 In-Wall",
+   "sku": "U6-IW",
+   "mount": "end",
+   "price": 179,
+   "need": "1",
+   "poeDraw": 16,
+   "power": 0,
+   "fan": false,
+   "look": "apwall",
+   "spec": "WiFi 6 in-wall",
+   "v": false
+  },
+  {
+   "id": "u7outdoor",
+   "cat": "wifi",
+   "name": "U7 Outdoor",
+   "sku": "U7-Outdoor",
+   "mount": "end",
+   "price": 199,
+   "need": "2.5",
+   "poeDraw": 18,
+   "power": 0,
+   "fan": false,
+   "look": "apmesh",
+   "spec": "WiFi 7 outdoor",
+   "v": false
+  },
+  {
+   "id": "u7ind",
+   "cat": "wifi",
+   "name": "U7 Industrial",
+   "sku": "U7-Industrial",
+   "mount": "end",
+   "price": 349,
+   "need": "2.5",
+   "poeDraw": 25,
+   "power": 0,
+   "fan": false,
+   "look": "apmesh",
+   "spec": "WiFi 7, rugged",
+   "v": false
+  },
+  {
+   "id": "u6mesh",
+   "cat": "wifi",
+   "name": "U6 Mesh",
+   "sku": "U6-Mesh",
+   "mount": "end",
+   "price": 179,
+   "need": "1",
+   "poeDraw": 12,
+   "power": 0,
+   "fan": false,
+   "look": "apmesh",
+   "spec": "WiFi 6 mesh",
+   "v": false
+  },
+  {
+   "id": "u6meshpro",
+   "cat": "wifi",
+   "name": "U6 Mesh Pro",
+   "sku": "U6-Mesh-Pro",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 15,
+   "power": 0,
+   "fan": false,
+   "look": "apmesh",
+   "spec": "WiFi 6 mesh, more range",
+   "v": false
+  },
+  {
+   "id": "e7campus",
+   "cat": "wifi",
+   "name": "E7 Campus",
+   "sku": "E7-Campus",
+   "mount": "end",
+   "price": 799,
+   "need": "10",
+   "poeDraw": 45,
+   "power": 0,
+   "fan": false,
+   "look": "apmesh",
+   "spec": "Outdoor enterprise WiFi 7",
+   "v": false
+  },
+  {
+   "id": "e7campusin",
+   "cat": "wifi",
+   "name": "E7 Campus Indoor",
+   "sku": "E7-Campus-Indoor",
+   "mount": "end",
+   "price": 799,
+   "need": "10",
+   "poeDraw": 45,
+   "power": 0,
+   "fan": false,
+   "look": "ap",
+   "spec": "Enterprise WiFi 7, directional",
+   "v": false
+  },
+  {
+   "id": "e7aud",
+   "cat": "wifi",
+   "name": "E7 Audience",
+   "sku": "E7-Audience",
+   "mount": "end",
+   "price": 1999,
+   "need": "10",
+   "poeDraw": 60,
+   "power": 0,
+   "fan": false,
+   "look": "apmesh",
+   "spec": "12 streams for stadiums and halls",
+   "v": false
+  },
+  {
+   "id": "e7audin",
+   "cat": "wifi",
+   "name": "E7 Audience Indoor",
+   "sku": "E7-Audience-Indoor",
+   "mount": "end",
+   "price": 1999,
+   "need": "10",
+   "poeDraw": 60,
+   "power": 0,
+   "fan": false,
+   "look": "ap",
+   "spec": "12 streams, high density",
+   "v": false
+  },
+  {
+   "id": "basexg",
+   "cat": "wifi",
+   "name": "WiFi BaseStation XG",
+   "sku": "UWB-XG",
+   "mount": "end",
+   "price": 1499,
+   "need": "10",
+   "poeDraw": 50,
+   "power": 0,
+   "fan": false,
+   "look": "apmesh",
+   "spec": "High-capacity outdoor base station",
+   "v": false
+  },
+  {
+   "id": "udb",
+   "cat": "wifi",
+   "name": "Device Bridge",
+   "sku": "UDB",
+   "mount": "end",
+   "price": 99,
+   "need": "wifi",
+   "power": 0,
+   "fan": false,
+   "look": "apwall",
+   "spec": "Puts a wired device on WiFi",
+   "v": false
+  },
+  {
+   "id": "udbpro",
+   "cat": "wifi",
+   "name": "Device Bridge Pro",
+   "sku": "UDB-Pro",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 10,
+   "power": 0,
+   "fan": false,
+   "look": "apmesh",
+   "spec": "Point-to-point WiFi bridge",
+   "v": false
+  },
+  {
+   "id": "udbprosector",
+   "cat": "wifi",
+   "name": "Device Bridge Pro Sector",
+   "sku": "UDB-Pro-Sector",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 10,
+   "power": 0,
+   "fan": false,
+   "look": "apmesh",
+   "spec": "Point-to-multipoint WiFi bridge",
+   "v": false
+  },
+  {
+   "id": "udbswitch",
+   "cat": "wifi",
+   "name": "Device Bridge Switch",
+   "sku": "UDB-Switch",
+   "mount": "end",
+   "price": 299,
+   "need": "wifi",
+   "power": 0,
+   "fan": false,
+   "look": "apmesh",
+   "spec": "6 GHz bridge plus a 10G/2.5G PoE switch",
+   "v": false
+  },
+  {
+   "id": "ub2b",
+   "cat": "wifi",
+   "name": "Building-to-Building Bridge",
+   "sku": "UBB",
+   "mount": "end",
+   "price": 279,
+   "need": "1",
+   "poeDraw": 10,
+   "power": 0,
+   "fan": false,
+   "look": "apmesh",
+   "spec": "60 GHz, kit of two",
+   "v": false
+  },
+  {
+   "id": "ubbxg",
+   "cat": "wifi",
+   "name": "Building-to-Building Bridge XG",
+   "sku": "UBB-XG",
+   "mount": "end",
+   "price": 549,
+   "need": "10",
+   "poeDraw": 20,
+   "power": 0,
+   "fan": false,
+   "look": "apmesh",
+   "spec": "60 GHz, 10G",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "airwire",
+   "cat": "wifi",
+   "name": "AirWire",
+   "sku": "AirWire",
+   "mount": "end",
+   "price": 199,
+   "need": "wifi",
+   "power": 0,
+   "fan": false,
+   "look": "instant",
+   "spec": "WiFi 7 client adapter for a laptop",
+   "v": false
+  },
+  {
+   "id": "travel",
+   "cat": "wifi",
+   "name": "Travel Router",
+   "sku": "UTR",
+   "mount": "end",
+   "price": 79,
+   "need": "wifi",
+   "power": 0,
+   "fan": false,
+   "look": "instant",
+   "spec": "Pocket router for hotels",
+   "v": false
+  },
+  {
+   "id": "g6proturret",
+   "cat": "camera",
+   "name": "G6 Pro Turret",
+   "sku": "UVC-G6-Pro-Turret",
+   "mount": "end",
+   "price": 479,
+   "need": "1",
+   "poeDraw": 13,
+   "power": 0,
+   "fan": false,
+   "look": "turret",
+   "spec": "4K, optical zoom",
+   "v": false
+  },
+  {
+   "id": "g6minidome",
+   "cat": "camera",
+   "name": "G6 Mini Dome",
+   "sku": "UVC-G6-Mini-Dome",
+   "mount": "end",
+   "price": 299,
+   "need": "1",
+   "poeDraw": 8,
+   "power": 0,
+   "fan": false,
+   "look": "dome",
+   "spec": "Compact 4K dome",
+   "v": false
+  },
+  {
+   "id": "g6180",
+   "cat": "camera",
+   "name": "G6 180",
+   "sku": "UVC-G6-180",
+   "mount": "end",
+   "price": 299,
+   "need": "1",
+   "poeDraw": 13,
+   "power": 0,
+   "fan": false,
+   "look": "bullet",
+   "spec": "16 MP, dual sensor, 180°",
+   "v": false
+  },
+  {
+   "id": "g6pro360",
+   "cat": "camera",
+   "name": "G6 Pro 360",
+   "sku": "UVC-G6-Pro-360",
+   "mount": "end",
+   "price": 499,
+   "need": "1",
+   "poeDraw": 15,
+   "power": 0,
+   "fan": false,
+   "look": "dome",
+   "spec": "360° fisheye",
+   "v": false
+  },
+  {
+   "id": "g6edgeturret",
+   "cat": "camera",
+   "name": "G6 Edge Turret",
+   "sku": "UVC-G6-Edge-Turret",
+   "mount": "end",
+   "price": 699,
+   "need": "1",
+   "poeDraw": 15,
+   "power": 0,
+   "fan": false,
+   "look": "turret",
+   "spec": "Standalone, NVR optional",
+   "v": false
+  },
+  {
+   "id": "g6edgedome",
+   "cat": "camera",
+   "name": "G6 Edge Dome",
+   "sku": "UVC-G6-Edge-Dome",
+   "mount": "end",
+   "price": 699,
+   "need": "1",
+   "poeDraw": 15,
+   "power": 0,
+   "fan": false,
+   "look": "dome",
+   "spec": "Standalone, NVR optional",
+   "v": false
+  },
+  {
+   "id": "g6proentry",
+   "cat": "camera",
+   "name": "G6 Pro Entry",
+   "sku": "UVC-G6-Pro-Entry",
+   "mount": "end",
+   "price": 379,
+   "need": "1",
+   "poeDraw": 12,
+   "power": 0,
+   "fan": false,
+   "look": "doorbell",
+   "spec": "Door entry camera with display",
+   "v": false
+  },
+  {
+   "id": "aiturret",
+   "cat": "camera",
+   "name": "AI Turret",
+   "sku": "UVC-AI-Turret",
+   "mount": "end",
+   "price": 399,
+   "need": "1",
+   "poeDraw": 13,
+   "power": 0,
+   "fan": false,
+   "look": "turret",
+   "spec": "On-camera AI",
+   "v": false
+  },
+  {
+   "id": "aidome",
+   "cat": "camera",
+   "name": "AI Dome",
+   "sku": "UVC-AI-Dome",
+   "mount": "end",
+   "price": 399,
+   "need": "1",
+   "poeDraw": 13,
+   "power": 0,
+   "fan": false,
+   "look": "dome",
+   "spec": "On-camera AI",
+   "v": false
+  },
+  {
+   "id": "aidslr",
+   "cat": "camera",
+   "name": "AI DSLR",
+   "sku": "UVC-AI-DSLR",
+   "mount": "end",
+   "price": 1499,
+   "need": "1",
+   "poeDraw": 25,
+   "power": 0,
+   "fan": false,
+   "look": "bullet",
+   "spec": "Large sensor, interchangeable look",
+   "v": false
+  },
+  {
+   "id": "ailpr",
+   "cat": "camera",
+   "name": "AI LPR",
+   "sku": "UVC-AI-LPR",
+   "mount": "end",
+   "price": 499,
+   "need": "1",
+   "poeDraw": 20,
+   "power": 0,
+   "fan": false,
+   "look": "bullet",
+   "spec": "License plate recognition",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "aiptz",
+   "cat": "camera",
+   "name": "AI PTZ",
+   "sku": "UVC-AI-PTZ",
+   "mount": "end",
+   "price": 1299,
+   "need": "1",
+   "poeDraw": 40,
+   "power": 0,
+   "fan": false,
+   "look": "ptz",
+   "spec": "AI pan, tilt, zoom",
+   "v": false
+  },
+  {
+   "id": "aiptzprec",
+   "cat": "camera",
+   "name": "AI PTZ Precision",
+   "sku": "UVC-AI-PTZ-Precision",
+   "mount": "end",
+   "price": 1999,
+   "need": "1",
+   "poeDraw": 50,
+   "power": 0,
+   "fan": false,
+   "look": "ptz",
+   "spec": "Long-range AI PTZ",
+   "v": false
+  },
+  {
+   "id": "aims2",
+   "cat": "camera",
+   "name": "AI Multi-Sensor 2",
+   "sku": "UVC-AI-MS-2",
+   "mount": "end",
+   "price": 699,
+   "need": "1",
+   "poeDraw": 20,
+   "power": 0,
+   "fan": false,
+   "look": "dome",
+   "spec": "Two sensors, one camera",
+   "v": false
+  },
+  {
+   "id": "aims4",
+   "cat": "camera",
+   "name": "AI Multi-Sensor 4",
+   "sku": "UVC-AI-MS-4",
+   "mount": "end",
+   "price": 1799,
+   "need": "1",
+   "poeDraw": 30,
+   "power": 0,
+   "fan": false,
+   "look": "dome",
+   "spec": "Four sensors, one camera",
+   "v": false
+  },
+  {
+   "id": "aitheta",
+   "cat": "camera",
+   "name": "AI Theta Kit",
+   "sku": "UVC-AI-Theta",
+   "mount": "end",
+   "price": 299,
+   "need": "1",
+   "poeDraw": 12,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Modular hidden camera system",
+   "v": false
+  },
+  {
+   "id": "g5turretultra",
+   "cat": "camera",
+   "name": "G5 Turret Ultra",
+   "sku": "UVC-G5-Turret-Ultra",
+   "mount": "end",
+   "price": 129,
+   "need": "1",
+   "poeDraw": 5,
+   "power": 0,
+   "fan": false,
+   "look": "turret",
+   "spec": "2K turret",
+   "v": false
+  },
+  {
+   "id": "g5domeultra",
+   "cat": "camera",
+   "name": "G5 Dome Ultra",
+   "sku": "UVC-G5-Dome-Ultra",
+   "mount": "end",
+   "price": 129,
+   "need": "1",
+   "poeDraw": 5,
+   "power": 0,
+   "fan": false,
+   "look": "dome",
+   "spec": "2K dome",
+   "v": false
+  },
+  {
+   "id": "g5bullet",
+   "cat": "camera",
+   "name": "G5 Bullet",
+   "sku": "UVC-G5-Bullet",
+   "mount": "end",
+   "price": 129,
+   "need": "1",
+   "poeDraw": 5,
+   "power": 0,
+   "fan": false,
+   "look": "bullet",
+   "spec": "2K bullet",
+   "v": false
+  },
+  {
+   "id": "g5flex",
+   "cat": "camera",
+   "name": "G5 Flex",
+   "sku": "UVC-G5-Flex",
+   "mount": "end",
+   "price": 129,
+   "need": "1",
+   "poeDraw": 5,
+   "power": 0,
+   "fan": false,
+   "look": "instant",
+   "spec": "2K indoor/outdoor",
+   "v": false
+  },
+  {
+   "id": "g5dome",
+   "cat": "camera",
+   "name": "G5 Dome",
+   "sku": "UVC-G5-Dome",
+   "mount": "end",
+   "price": 179,
+   "need": "1",
+   "poeDraw": 6,
+   "power": 0,
+   "fan": false,
+   "look": "dome",
+   "spec": "2K vandal-resistant dome",
+   "v": false
+  },
+  {
+   "id": "g5pro",
+   "cat": "camera",
+   "name": "G5 Pro",
+   "sku": "UVC-G5-Pro",
+   "mount": "end",
+   "price": 299,
+   "need": "1",
+   "poeDraw": 9,
+   "power": 0,
+   "fan": false,
+   "look": "bullet",
+   "spec": "4K, optical zoom",
+   "v": false
+  },
+  {
+   "id": "g5ptz",
+   "cat": "camera",
+   "name": "G5 PTZ",
+   "sku": "UVC-G5-PTZ",
+   "mount": "end",
+   "price": 299,
+   "need": "1",
+   "poeDraw": 20,
+   "power": 0,
+   "fan": false,
+   "look": "ptz",
+   "spec": "2K PTZ",
+   "v": false
+  },
+  {
+   "id": "g4instant",
+   "cat": "camera",
+   "name": "G4 Instant",
+   "sku": "UVC-G4-Ins",
+   "mount": "end",
+   "price": 99,
+   "need": "wifi",
+   "power": 0,
+   "fan": false,
+   "look": "instant",
+   "spec": "WiFi camera",
+   "v": false
+  },
+  {
+   "id": "g4doorbellpro",
+   "cat": "camera",
+   "name": "G4 Doorbell Pro",
+   "sku": "UVC-G4-Doorbell-Pro",
+   "mount": "end",
+   "price": 299,
+   "need": "wifi",
+   "power": 0,
+   "fan": false,
+   "look": "doorbell",
+   "spec": "WiFi doorbell with package camera",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "g4doorbellpropoe",
+   "cat": "camera",
+   "name": "G4 Doorbell Pro PoE Kit",
+   "sku": "UVC-G4-Doorbell-Pro-PoE",
+   "mount": "end",
+   "price": 379,
+   "need": "1",
+   "poeDraw": 8,
+   "power": 0,
+   "fan": false,
+   "look": "doorbell",
+   "spec": "PoE doorbell kit",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "chime",
+   "cat": "camera",
+   "name": "Chime",
+   "sku": "UACC-Chime",
+   "mount": "end",
+   "price": 59,
+   "need": "wifi",
+   "power": 0,
+   "fan": false,
+   "look": "reader",
+   "spec": "Doorbell chime",
+   "v": false
+  },
+  {
+   "id": "slgw",
+   "cat": "alarm",
+   "name": "SuperLink Gateway",
+   "sku": "USL-Gateway",
+   "mount": "end",
+   "price": 129,
+   "need": "1",
+   "poeDraw": 6,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Hub for SuperLink sensors",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "slg2ha",
+   "cat": "alarm",
+   "name": "SuperLink G2 Gateway HA",
+   "sku": "USL-G2",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 8,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Hub with cellular backup",
+   "v": false,
+   "status": "soon"
+  },
+  {
+   "id": "slentry",
+   "cat": "alarm",
+   "name": "SuperLink Entry",
+   "sku": "USL-Entry",
+   "mount": "end",
+   "price": 39,
+   "need": "radio",
+   "power": 0,
+   "fan": false,
+   "look": "sensor",
+   "spec": "Door/window sensor",
+   "v": false
+  },
+  {
+   "id": "slmotion",
+   "cat": "alarm",
+   "name": "SuperLink Motion",
+   "sku": "USL-Motion",
+   "mount": "end",
+   "price": 49,
+   "need": "radio",
+   "power": 0,
+   "fan": false,
+   "look": "sensor",
+   "spec": "Motion sensor",
+   "v": false
+  },
+  {
+   "id": "slglass",
+   "cat": "alarm",
+   "name": "SuperLink Glass Break",
+   "sku": "USL-Glass-Break",
+   "mount": "end",
+   "price": 59,
+   "need": "radio",
+   "power": 0,
+   "fan": false,
+   "look": "sensor",
+   "spec": "Glass break sensor",
+   "v": false
+  },
+  {
+   "id": "slenv",
+   "cat": "alarm",
+   "name": "SuperLink Environmental",
+   "sku": "USL-Environmental",
+   "mount": "end",
+   "price": 49,
+   "need": "radio",
+   "power": 0,
+   "fan": false,
+   "look": "sensor",
+   "spec": "Leak, temperature, humidity",
+   "v": false
+  },
+  {
+   "id": "slsmoke",
+   "cat": "alarm",
+   "name": "SuperLink Smoke/CO",
+   "sku": "USL-Smoke-CO",
+   "mount": "end",
+   "price": 89,
+   "need": "radio",
+   "power": 0,
+   "fan": false,
+   "look": "sensor",
+   "spec": "Smoke and CO alarm",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "slrelay",
+   "cat": "alarm",
+   "name": "SuperLink Relay",
+   "sku": "USL-Relay",
+   "mount": "end",
+   "price": 39,
+   "need": "radio",
+   "power": 0,
+   "fan": false,
+   "look": "sensor",
+   "spec": "Controls a wired device",
+   "v": false
+  },
+  {
+   "id": "slfob",
+   "cat": "alarm",
+   "name": "SuperLink Fob",
+   "sku": "USL-Fob",
+   "mount": "end",
+   "price": 39,
+   "need": "radio",
+   "power": 0,
+   "fan": false,
+   "look": "sensor",
+   "spec": "Arm and disarm",
+   "v": false
+  },
+  {
+   "id": "slsiren",
+   "cat": "alarm",
+   "name": "SuperLink Siren",
+   "sku": "USL-Siren",
+   "mount": "end",
+   "price": 109,
+   "need": "radio",
+   "power": 0,
+   "fan": false,
+   "look": "sensor",
+   "spec": "Wireless siren",
+   "v": false
+  },
+  {
+   "id": "poesiren",
+   "cat": "alarm",
+   "name": "PoE Siren",
+   "sku": "UACC-Siren-PoE",
+   "mount": "end",
+   "price": 109,
+   "need": "1",
+   "poeDraw": 8,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Wired siren",
+   "v": false
+  },
+  {
+   "id": "alarmhub",
+   "cat": "alarm",
+   "name": "Alarm Hub Kit",
+   "sku": "UA-Alarm-Hub",
+   "mount": "end",
+   "price": 399,
+   "need": "1",
+   "poeDraw": 15,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "32 hardwired zones",
+   "v": false
+  },
+  {
+   "id": "aispeaker",
+   "cat": "alarm",
+   "name": "AI Speaker",
+   "sku": "UP-AI-Speaker",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 13,
+   "power": 0,
+   "fan": false,
+   "look": "dome",
+   "spec": "Talk-down speaker",
+   "v": false
+  },
+  {
+   "id": "aihorn",
+   "cat": "alarm",
+   "name": "AI Horn Speaker",
+   "sku": "UP-AI-Horn",
+   "mount": "end",
+   "price": 299,
+   "need": "1",
+   "poeDraw": 25,
+   "power": 0,
+   "fan": false,
+   "look": "bullet",
+   "spec": "Outdoor horn speaker",
+   "v": false
+  },
+  {
+   "id": "airq",
+   "cat": "alarm",
+   "name": "Air Quality Sensor",
+   "sku": "UP-Sense-AQ",
+   "mount": "end",
+   "price": 99,
+   "need": "1",
+   "poeDraw": 4,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Air quality and vape detection",
+   "v": false
+  },
+  {
+   "id": "g3flex",
+   "cat": "access",
+   "name": "G3 Flex Reader",
+   "sku": "UA-G3-Flex",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 4,
+   "power": 0,
+   "fan": false,
+   "look": "reader",
+   "spec": "Reader with camera",
+   "v": false
+  },
+  {
+   "id": "g3finger",
+   "cat": "access",
+   "name": "G3 Fingerprint Reader",
+   "sku": "UA-G3-Fingerprint",
+   "mount": "end",
+   "price": 159,
+   "need": "1",
+   "poeDraw": 4,
+   "power": 0,
+   "fan": false,
+   "look": "reader",
+   "spec": "Fingerprint and NFC",
+   "v": false
+  },
+  {
+   "id": "g3proreader",
+   "cat": "access",
+   "name": "G3 Pro Reader",
+   "sku": "UA-G3-Pro",
+   "mount": "end",
+   "price": 379,
+   "need": "1",
+   "poeDraw": 8,
+   "power": 0,
+   "fan": false,
+   "look": "reader",
+   "spec": "Touchscreen reader with camera",
+   "v": false
+  },
+  {
+   "id": "g2pro",
+   "cat": "access",
+   "name": "G2 Pro Reader",
+   "sku": "UA-G2-Pro",
+   "mount": "end",
+   "price": 359,
+   "need": "1",
+   "poeDraw": 8,
+   "power": 0,
+   "fan": false,
+   "look": "reader",
+   "spec": "Reader with camera and intercom",
+   "v": false
+  },
+  {
+   "id": "retroreader",
+   "cat": "access",
+   "name": "Retrofit Reader",
+   "sku": "UA-Retrofit-Reader",
+   "mount": "end",
+   "price": 159,
+   "need": "1",
+   "poeDraw": 4,
+   "power": 0,
+   "fan": false,
+   "look": "reader",
+   "spec": "Fits existing reader boxes",
+   "v": false
+  },
+  {
+   "id": "uaultra",
+   "cat": "access",
+   "name": "Access Ultra",
+   "sku": "UA-Ultra",
+   "mount": "end",
+   "price": 129,
+   "need": "1",
+   "poeDraw": 8,
+   "power": 0,
+   "fan": false,
+   "look": "reader",
+   "spec": "Reader with a built-in door hub",
+   "v": false
+  },
+  {
+   "id": "g3intercom",
+   "cat": "access",
+   "name": "G3 Intercom",
+   "sku": "UA-G3-Intercom",
+   "mount": "end",
+   "price": 479,
+   "need": "1",
+   "poeDraw": 13,
+   "power": 0,
+   "fan": false,
+   "look": "doorbell",
+   "spec": "Video intercom",
+   "v": false
+  },
+  {
+   "id": "hubdoormini",
+   "cat": "access",
+   "name": "Access Hub Door Mini",
+   "sku": "UA-Hub-Door-Mini",
+   "mount": "end",
+   "price": 129,
+   "need": "1",
+   "poeDraw": 13,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Compact one-door hub",
+   "v": false
+  },
+  {
+   "id": "hubgate",
+   "cat": "access",
+   "name": "Access Hub Gate",
+   "sku": "UA-Hub-Gate",
+   "mount": "end",
+   "price": 279,
+   "need": "1",
+   "poeDraw": 25,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Gate and garage control",
+   "v": false
+  },
+  {
+   "id": "retrohub2",
+   "cat": "access",
+   "name": "Retrofit Hub 2",
+   "sku": "UA-Retrofit-Hub-2",
+   "mount": "end",
+   "price": 229,
+   "need": "1",
+   "poeDraw": 20,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Reuses existing door wiring",
+   "v": false
+  },
+  {
+   "id": "eah8",
+   "cat": "access",
+   "name": "Enterprise Access Hub 8",
+   "sku": "EAH-8",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    285.6
+   ],
+   "price": 999,
+   "ports": {},
+   "need": "1",
+   "power": 60,
+   "fan": false,
+   "look": "pdu",
+   "spec": "Controls 8 doors",
+   "v": false
+  },
+  {
+   "id": "g3sk",
+   "cat": "access",
+   "name": "G3 Starter Kit",
+   "sku": "UA-G3-SK",
+   "mount": "end",
+   "price": 299,
+   "need": "1",
+   "poeDraw": 20,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Hub plus reader for one door",
+   "v": false
+  },
+  {
+   "id": "g3skpro",
+   "cat": "access",
+   "name": "G3 Starter Kit Pro",
+   "sku": "UA-G3-SK-Pro",
+   "mount": "end",
+   "price": 599,
+   "need": "1",
+   "poeDraw": 25,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Pro reader kit for one door",
+   "v": false
+  },
+  {
+   "id": "g3skgate",
+   "cat": "access",
+   "name": "G3 Starter Kit Gate",
+   "sku": "UA-G3-SK-Gate",
+   "mount": "end",
+   "price": 799,
+   "need": "1",
+   "poeDraw": 30,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Gate kit",
+   "v": false
+  },
+  {
+   "id": "g3skelev",
+   "cat": "access",
+   "name": "G3 Starter Kit Elevator",
+   "sku": "UA-G3-SK-Elevator",
+   "mount": "end",
+   "price": 999,
+   "need": "1",
+   "poeDraw": 30,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Elevator floor control kit",
+   "v": false
+  },
+  {
+   "id": "g3touchpro",
+   "cat": "talkav",
+   "name": "G3 Touch Pro",
+   "sku": "UT-G3-Touch-Pro",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 8,
+   "power": 0,
+   "fan": false,
+   "look": "phone",
+   "spec": "Desk phone with touchscreen",
+   "v": false
+  },
+  {
+   "id": "g3touchent",
+   "cat": "talkav",
+   "name": "G3 Touch Enterprise",
+   "sku": "UT-G3-Touch-Ent",
+   "mount": "end",
+   "price": 299,
+   "need": "1",
+   "poeDraw": 10,
+   "power": 0,
+   "fan": false,
+   "look": "phone",
+   "spec": "Executive desk phone",
+   "v": false
+  },
+  {
+   "id": "g3touchwall",
+   "cat": "talkav",
+   "name": "G3 Touch Wall",
+   "sku": "UT-G3-Touch-Wall",
+   "mount": "end",
+   "price": 399,
+   "need": "1",
+   "poeDraw": 10,
+   "power": 0,
+   "fan": false,
+   "look": "apwall",
+   "spec": "Wall-mounted touchscreen phone",
+   "v": false
+  },
+  {
+   "id": "g3handset",
+   "cat": "talkav",
+   "name": "G3 Handset",
+   "sku": "UT-G3-Handset",
+   "mount": "end",
+   "price": 99,
+   "need": "wifi",
+   "power": 0,
+   "fan": false,
+   "look": "phone",
+   "spec": "Cordless handset",
+   "v": false
+  },
+  {
+   "id": "ata",
+   "cat": "talkav",
+   "name": "Analog Telephone Adapter",
+   "sku": "UT-ATA",
+   "mount": "end",
+   "price": 99,
+   "need": "1",
+   "poeDraw": 5,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Connect analog phones and fax",
+   "v": false
+  },
+  {
+   "id": "evlite",
+   "cat": "talkav",
+   "name": "EV Station Lite",
+   "sku": "UEV-Lite",
+   "mount": "end",
+   "price": 499,
+   "need": "1",
+   "power": 0,
+   "fan": false,
+   "look": "apwall",
+   "spec": "11 kW Level 2 charger",
+   "v": false
+  },
+  {
+   "id": "evpro",
+   "cat": "talkav",
+   "name": "EV Station Pro",
+   "sku": "UEV-Pro",
+   "mount": "end",
+   "price": 1199,
+   "need": "1",
+   "power": 0,
+   "fan": false,
+   "look": "apwall",
+   "spec": "Charger with display",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "audioport",
+   "cat": "talkav",
+   "name": "PoE Audio Port",
+   "sku": "UP-Audio-Port",
+   "mount": "end",
+   "price": 199,
+   "need": "1",
+   "poeDraw": 10,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Streams audio to any amp",
+   "v": false
+  },
+  {
+   "id": "poweramp",
+   "cat": "talkav",
+   "name": "PowerAmp",
+   "sku": "UP-PowerAmp",
+   "mount": "end",
+   "price": 599,
+   "need": "1",
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Networked amplifier",
+   "v": false,
+   "status": "soldout"
+  },
+  {
+   "id": "dcastpro",
+   "cat": "talkav",
+   "name": "Display Cast Pro",
+   "sku": "UC-Cast-Pro",
+   "mount": "end",
+   "price": 279,
+   "need": "1",
+   "poeDraw": 13,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Signage and casting to a TV",
+   "v": false
+  },
+  {
+   "id": "dcastlite",
+   "cat": "talkav",
+   "name": "Display Cast Lite",
+   "sku": "UC-Cast-Lite",
+   "mount": "end",
+   "price": 179,
+   "need": "1",
+   "poeDraw": 8,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "Signage player",
+   "v": false
+  },
+  {
+   "id": "avbridge",
+   "cat": "talkav",
+   "name": "AV Bridge",
+   "sku": "UAV-Bridge",
+   "mount": "end",
+   "price": 299,
+   "need": "1",
+   "poeDraw": 13,
+   "power": 0,
+   "fan": false,
+   "look": "hub",
+   "spec": "HDMI and XLR over IP",
+   "v": false
+  },
+  {
+   "id": "patch24",
+   "cat": "rackacc",
+   "name": "Keystone Patch Panel, 24-port",
+   "sku": "UACC-Rack-Panel-Patch-Blank-24",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    60
+   ],
+   "price": 29,
+   "ports": {},
+   "power": 0,
+   "fan": false,
+   "look": "patch",
+   "spec": "Blank panel for 24 keystones",
+   "v": false
+  },
+  {
+   "id": "surge24",
+   "cat": "rackacc",
+   "name": "Ethernet Surge Panel, 24-port",
+   "sku": "UACC-Rack-Panel-Surge-24",
+   "mount": "rack",
+   "u": 1,
+   "dim": [
+    442.4,
+    43.7,
+    120
+   ],
+   "price": 399,
+   "ports": {},
+   "power": 0,
+   "fan": false,
+   "look": "patch",
+   "spec": "Surge protection for 24 runs",
+   "v": false
+  }
+ ],
+ "presets": [
+  {
+   "id": "quiet",
+   "name": "Quiet desk build",
+   "blurb": "A real 6U build: fanless gateway, 10G PoE switch, cable modem, a DGX Spark and battery backup.",
+   "items": {
+    "uci": 1,
+    "ucgf": 1,
+    "proxg8": 1,
+    "spark": 1,
+    "ups2u": 1,
+    "u5g": 1,
+    "u7proxgs": 1,
+    "g6probullet": 1
+   }
+  },
+  {
+   "id": "sparks",
+   "name": "DGX Spark cluster",
+   "blurb": "Four Sparks on 10G with a Pro Max gateway, NAS for datasets and room to grow.",
+   "items": {
+    "udmpm": 1,
+    "proxg8": 1,
+    "spark": 4,
+    "unaspro8": 1,
+    "pdupro": 1,
+    "ups2u": 1,
+    "u7proxgs": 1
+   }
+  },
+  {
+   "id": "studios",
+   "name": "Mac Studio AI lab",
+   "blurb": "Two 512 GB Mac Studios for generation plus two Sparks for prefill, all on 10G.",
+   "items": {
+    "ucgf": 1,
+    "proxg8": 1,
+    "studio512": 2,
+    "spark": 2,
+    "pdupro": 1,
+    "ups2u": 1,
+    "u7proxgs": 1
+   }
+  },
+  {
+   "id": "home",
+   "name": "Whole-home pro",
+   "blurb": "Wired APs on every floor, cameras around the house, a door reader and an NVR.",
+   "items": {
+    "udmpm": 1,
+    "prohd24poe": 1,
+    "unvr": 1,
+    "ups2u": 1,
+    "u7pro": 3,
+    "u7prowall": 2,
+    "g6bullet": 4,
+    "g6turret": 2,
+    "g6ptz": 1,
+    "g6entry": 1,
+    "hubdoor": 1,
+    "g3reader": 1
+   }
+  },
+  {
+   "id": "office",
+   "name": "Small office",
+   "blurb": "Forty people: Pro Max gateway, a 48-port PoE switch, NAS, cameras and door access.",
+   "items": {
+    "udmpm": 1,
+    "promax48poe": 1,
+    "unaspro": 1,
+    "unvrpro": 1,
+    "pdupro": 1,
+    "ups2u": 1,
+    "u7promax": 6,
+    "g6dome": 6,
+    "g6bullet": 4,
+    "hubdoor": 2,
+    "g3reader": 2,
+    "viewport": 1
+   }
+  }
+ ]
 }
