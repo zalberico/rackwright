@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rackwright</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap">
+<style>
+/* VOICE: a precise, quiet tool for people who like nice hardware.
+   IDEA: a machinist's build sheet next to the part itself: the rack is the drawing.
+   PICTURE: the live 3D rack, large and centered, endpoints cabled in around it.
+   COLOUR and TYPE: aluminium ground, black ink, one orange pointer; Geist throughout.
+   LAYOUT: catalog left, rack center, build sheet right; stacks to rack, catalog, sheet on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1c1d20);--ink:light-dark(#111214,#ececee);--mute:light-dark(#5d6168,#9a9ea6);--line:light-dark(#cfd1d5,#2c2e33);--acc:#ff4f00;--ok:light-dark(#1d7a46,#4cc38a);--warn:light-dark(#b25400,#ffa24c);--bad:light-dark(#c2251b,#ff6b5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(2vw,14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px;margin-right:auto}
+.brand h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.brand h1 b{color:var(--acc)}
+.brand p{margin:0;color:var(--mute);font-size:14px}
+.tb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select.btn{padding-right:28px}
+@media(max-width:600px){.brand p{display:none}.tb{width:100%}.tb select{flex:1 1 45%}.tb button{flex:1}}
+</style>
+<header class="top">
+  <div class="brand"><h1>Rack<b>wright</b></h1><p>Plan a UniFi rack, see it in 3D, price it.</p></div>
+  <div class="tb">
+    <select id="preset" class="btn" aria-label="Example builds"><option value="">Example builds…</option></select>
+    <select id="rackSel" class="btn" aria-label="Rack size"><option value="auto">Rack: automatic</option></select>
+    <button id="undo" class="btn" disabled>Undo</button>
+    <button id="clear" class="btn">Clear</button>
+    <button id="share" class="btn pri">Copy link</button>
+  </div>
+</header>
+
+<style>
+.app{display:grid;grid-template-columns:320px minmax(0,1fr) 360px;height:calc(100vh - 66px);min-height:560px}
+.col{overflow:auto;border-right:1px solid var(--line)}
+.col:last-child{border-right:0;border-left:1px solid var(--line)}
+@media(max-width:1180px){.app{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:62vh auto;height:auto}.view{grid-column:1/-1;order:-1}.col{border:0;border-top:1px solid var(--line);overflow:visible}.col:last-child{border-left:1px solid var(--line)}}
+@media(max-width:720px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:56vh auto auto}.col:last-child{border-left:0}}
+</style>
+<main class="app">
+
+<style>
+.cat{padding:14px}
+.search{width:100%;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.chip{min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grp{margin:16px 0 4px;font-size:13px;color:var(--mute);font-weight:600}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:9px 8px;border-radius:8px;border:1px solid transparent}
+.it:hover,.it.hl{background:var(--panel);border-color:var(--line)}
+.it.on{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.it h3{margin:0;font-size:14.5px;font-weight:600}
+.it p{margin:0;font-size:13px;color:var(--mute)}
+.it .pr{font-size:13px;color:var(--mute)}
+.step{display:flex;align-items:center;gap:2px;grid-row:1/3;grid-column:2}
+.step button{width:34px;height:34px;border-radius:7px;border:1px solid var(--line);background:var(--panel);font-size:17px;line-height:1}
+.step button.add{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step span{min-width:22px;text-align:center;font-weight:600}
+.tag{font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;font-weight:500}
+</style>
+<section class="col cat" aria-label="Catalog">
+  <input id="q" class="search" type="search" placeholder="Search the catalog" autocomplete="off">
+  <div id="chips" class="chips" role="group" aria-label="Category"></div>
+  <div id="list"></div>
+  <p id="catNote" style="font-size:12.5px;color:var(--mute);margin-top:18px"></p>
+</section>
+
+<style>
+.view{position:relative;background:radial-gradient(120% 90% at 50% 30%,light-dark(#f7f7f8,#202226),var(--bg));overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:absolute;left:14px;top:12px;right:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none;flex-wrap:wrap}
+.hud .rk{font-weight:600;font-size:15px}
+.hud .rk span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.views{display:flex;gap:6px;pointer-events:auto}
+.views button{min-height:34px;padding:0 10px;border-radius:7px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,transparent);font-size:13px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;transform:translate(-50%,calc(-100% - 12px));white-space:nowrap;display:none}
+.tip small{display:block;opacity:.75}
+.empty{position:absolute;inset:auto 0 18px 0;text-align:center;color:var(--mute);font-size:14px;pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+</style>
+<section class="view" aria-label="3D rack view">
+  <canvas id="gl"></canvas>
+  <div class="load" id="load">Loading the 3D view…</div>
+  <div class="hud"><div class="rk" id="rkName"></div>
+    <div class="views"><button data-v="iso">3/4</button><button data-v="front">Front</button><button data-v="top">Top</button><button id="explode" aria-pressed="false">Explode</button></div></div>
+  <div class="tip" id="tip"></div>
+  <p class="empty" id="empty">Add gear from the catalog, or pick an example build.</p>
+</section>
+
+<style>
+.sheet{padding:14px 16px 28px}
+.sheet h2{font-size:17px;margin:4px 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:20px;font-weight:600}
+.kpi span{font-size:12.5px;color:var(--mute)}
+.meter{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink)}
+.meter i.over{background:var(--bad)}
+.checks{list-style:none;margin:14px 0;padding:0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:13.5px;line-height:1.4}
+.checks li::before{content:"";width:9px;height:9px;border-radius:50%;margin-top:5px;background:var(--ok)}
+.checks li.warn::before{background:var(--warn)}.checks li.bad::before{background:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:12.5px}
+td.r,th.r{text-align:right}
+tfoot td{font-weight:700;font-size:15px;border-bottom:0}
+.auto{color:var(--mute);font-size:12px;display:block}
+.foot{font-size:12px;color:var(--mute);margin-top:16px}
+.foot a{color:inherit}
+</style>
+<section class="col sheet" aria-label="Your build">
+  <h2>Your build</h2>
+  <div class="kpis" id="kpis"></div>
+  <ul class="checks" id="checks"></ul>
+  <table><thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th></tr></thead><tbody id="bom"></tbody><tfoot><tr><td>Total</td><td></td><td class="r num" id="total"></td></tr></tfoot></table>
+  <p class="foot" id="foot"></p>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="layout.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
