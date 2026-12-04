@@ -266,33 +266,62 @@
         m.rotation.y = -0.35;
         tag(m, d); world.add(m);
       });
-      // cables
+      // cables: routed like a tidy rack. Out of the port, along the row to a side channel,
+      // down the channel in a bundle, then across to the device. Endpoint runs leave at the bottom right.
+      let laneL = 0, laneR = 0, laneF = 0;
+      const V = (x, y, z) => new T.Vector3(x, y, z);
+      const chX = Math.min(.236, R.W / 2 - .03);
       for (const l of plan.links) {
         const a = portPos(l.a);
         if (!a) continue;
-        let b, pts;
-        if (l.uplink) { b = portPos(l.b); if (!b) continue; const mid = a.clone().lerp(b, .5); mid.z += .06; pts = [a, a.clone().add(new T.Vector3(0, 0, .03)), mid, b.clone().add(new T.Vector3(0, 0, .03)), b]; }
-        else {
+        let pts;
+        if (l.uplink) {
+          const b = portPos(l.b); if (!b) continue;
+          const i = laneR++, zc = R.frontZ + .016 + (i % 4) * .004, xc = chX - (i % 3) * .004;
+          pts = [a, V(a.x, a.y, zc), V(xc, a.y, zc), V(xc, b.y, zc), V(b.x, b.y, zc), b];
+        } else {
           const tgt = devByKey[l.key]; if (!tgt) continue;
-          const isEnd = tgt.userData.d.it.mount === 'end';
-          b = tgt.getWorldPosition(new T.Vector3());
-          if (isEnd) {
-            b.y += .02;
-            const out = new T.Vector3(a.x, a.y, a.z + .05), drop = new T.Vector3(R.W / 2 + .05, .012, R.frontZ + .12), near = new T.Vector3(b.x - .06, .012, b.z + .04);
-            pts = [a, out, new T.Vector3(R.W / 2 - .02, a.y - .04, R.frontZ + .08), drop, near, b];
+          const p = tgt.getWorldPosition(new T.Vector3());
+          if (tgt.userData.d.it.mount === 'end') {
+            const i = laneR++, k = laneF++;
+            const zc = R.frontZ + .016 + (i % 5) * .004, xc = chX - (i % 4) * .004;
+            const fy = .005 + (k % 3) * .0045, fz = R.frontZ + .07 + (k % 8) * .0045, yIn = R.base + .012;
+            const ex = R.W / 2 + .03 + (k % 8) * .0045;
+            pts = [a, V(a.x, a.y, zc), V(xc, a.y, zc), V(xc, yIn, zc), V(xc, yIn, fz), V(ex, yIn, fz), V(ex + .02, fy, fz), V(p.x - .11, fy, fz), V(p.x - .11, fy, p.z), V(p.x - .03, fy, p.z), V(p.x, .015, p.z)];
           } else {
-            const f = tgt.userData.front; b.z += f.d / 2; b.y += f.h * .1; b.x += f.w * .38 * (b.x > 0 ? 1 : -1);
-            pts = [a, new T.Vector3(a.x, a.y, a.z + .04), new T.Vector3((a.x + b.x) / 2, (a.y + b.y) / 2, Math.max(a.z, b.z) + .07), new T.Vector3(b.x, b.y, b.z + .04), b];
+            const f = tgt.userData.front, side = -1;
+            const i = laneL++, zc = R.frontZ + .016 + (i % 5) * .004, xc = side * (chX - (i % 4) * .004);
+            const b = V(p.x + side * f.w * .34, p.y - f.h * .22, p.z + f.d / 2 + .002);
+            if (tgt.userData.d.it.mount === 'floor') { const fy = .006 + (i % 3) * .004; pts = [a, V(a.x, a.y, zc), V(xc, a.y, zc), V(xc, R.base + .012, zc), V(-R.W / 2 - .03, fy, zc), V(b.x, fy, zc), V(b.x, b.y, b.z)]; }
+            else pts = [a, V(a.x, a.y, zc), V(xc, a.y, zc), V(xc, b.y, zc), V(b.x, b.y, zc), b];
           }
         }
-        const curve = new T.CatmullRomCurve3(pts, false, 'catmullrom', .3);
-        const tube = new T.Mesh(new T.TubeGeometry(curve, 48, l.uplink ? .0028 : .0022, 6, false), l.uplink ? cableMat.up : l.poe ? cableMat.poe : cableMat.data);
+        const path = roundedPath(pts, .014);
+        const tube = new T.Mesh(new T.TubeGeometry(path, pts.length * 18, l.uplink ? .0026 : .0019, 6, false), l.uplink ? cableMat.up : l.poe ? cableMat.poe : cableMat.data);
         tube.castShadow = true; world.add(tube);
       }
       const eW = ends.length ? .16 + cols * .22 : 0;
       frame = { h: R.H + extra, w: R.W + eW + (plan.floor.length ? .3 : 0), d: R.D, cx: eW * .42 - (plan.floor.length ? .15 : 0) };
       setView(view, true);
       applySel();
+    }
+
+    function roundedPath(raw, r) {
+      const pts = raw.filter((p, i) => i === 0 || p.distanceTo(raw[i - 1]) > 1e-5);
+      const path = new T.CurvePath();
+      if (pts.length < 2) { path.add(new T.LineCurve3(raw[0], raw[0].clone().add(new T.Vector3(0, 0, .001)))); return path; }
+      let prev = pts[0];
+      for (let i = 1; i < pts.length - 1; i++) {
+        const p = pts[i], n = pts[i + 1];
+        const d1 = p.clone().sub(prev), d2 = n.clone().sub(p);
+        const rr = Math.min(r, d1.length() / 2, d2.length() / 2);
+        const a = p.clone().sub(d1.normalize().multiplyScalar(rr)), b = p.clone().add(d2.normalize().multiplyScalar(rr));
+        if (prev.distanceTo(a) > 1e-5) path.add(new T.LineCurve3(prev, a));
+        if (rr > 1e-5) path.add(new T.QuadraticBezierCurve3(a, p, b));
+        prev = rr > 1e-5 ? b : p;
+      }
+      path.add(new T.LineCurve3(prev, pts[pts.length - 1]));
+      return path;
     }
 
     function tag(m, d) {
